@@ -663,8 +663,8 @@ const props = [
   { id: 'book6', kind: 'book', owner: 'dan6', in: 'hand:L', open: 0, color: '#a8402f', w: .4, h: .55 },
   { id: 'letter10', kind: 'letter', owner: 'ed10', in: 'hand:R', paper: '#f6f0e0', stamp: '#b02020', seal: '#8a2a2a' }, // handed to dan10 at 40.93 (مش مهم)
   { id: 'paper11', kind: 'newspaper', owner: 'dan11', in: 'hand:R', title: 'SCIENCE', headline: 'FOUND!' },
-  ...['ally11a', 'ally11b', 'ally11c'].map((id, n) => ({ id: 'paper_' + id, kind: 'letter', owner: id, in: 'hidden',
-    paper: '#f6f0e0', stamp: '#1e6a3a', seal: '#8a6a1e', keys: [{ t: [43.15, 43.41, 42.91][n], owner: id, in: 'hand:R' }] })),
+  ...['ally11a', 'ally11b', 'ally11c'].map(id => ({ id: 'paper_' + id, kind: 'letter', owner: id, in: 'hand:R',
+    paper: '#f6f0e0', stamp: '#1e6a3a', seal: '#8a6a1e' })), // in hand from scene start; raise_prop lifts it (no pop)
   { id: 'medal7', kind: 'ball', owner: 'paul7', in: 'hidden', r: .14, colors: ['#d9a832'],
     keys: [{ t: 28.92, owner: 'paul7', in: 'hand:R' }] }, // gold disc in fist on وخد نوبل
   { id: 'medal13', kind: 'ball', owner: 'dan13', in: 'hidden', r: .15, colors: ['#d9a832'],
