@@ -1,0 +1,2 @@
+{"name":"dan-creatorize-render","private":true,"type":"module",
+ "description":"Dan short on extracted Creatorize cartoon engine; silent frames only, voice never in repo. No npm deps: three.js is cartoon/vendor/three.module.js."}

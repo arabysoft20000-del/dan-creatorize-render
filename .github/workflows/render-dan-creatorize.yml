@@ -1,0 +1,59 @@
+name: render-dan-creatorize
+# Dan (Creatorize extracted engine) — 20 chunks x 92 frames = 1832 @30fps.
+# Default dispatch is ALWAYS the cheap 360x640 test; final passes 1080x1920
+# explicitly. Voice never enters this repo (preflight scan below); frames are
+# silent, voice + SFX are mixed locally at assembly.
+on:
+  workflow_dispatch:
+    inputs:
+      width:
+        description: frame width
+        default: "360"
+      height:
+        description: frame height
+        default: "640"
+      captions:
+        description: "1 = burn Arabic captions in-scene, 0 = silent picture (ASS overlay later)"
+        default: "1"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # No npm install: three.js is the extracted engine's vendored copy
+      # (cartoon/vendor/three.module.js via cartoon/engine/three.js).
+      - name: Preflight — voice scan + adapter paths
+        run: |
+          if git ls-files | grep -iE '\.(wav|mp3|m4a|aac|ogg|flac)$'; then
+            echo "BLOCKED: audio file in repo"; exit 1
+          fi
+          echo "voice scan clean"
+          CHECK=1 node render.mjs 0 1 frames
+          which google-chrome || which chromium || which chromium-browser
+      - name: Render chunk
+        env:
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          CAPTIONS: ${{ inputs.captions }}
+        run: |
+          CHUNK=${{ matrix.chunk }}
+          START=$((CHUNK * 92)); END=$((START + 92))
+          if [ "$END" -gt 1832 ]; then END=1832; fi
+          echo "chunk $CHUNK frames $START..$((END-1)) at ${W}x${H} captions=${CAPTIONS}"
+          node render.mjs "$START" "$END" frames
+          COUNT=$(ls frames | wc -l)
+          echo "frames written: $COUNT (expected $((END-START)))"
+          test "$COUNT" -eq $((END-START))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dan-creatorize-frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 7

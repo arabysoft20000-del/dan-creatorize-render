@@ -1,0 +1,2110 @@
+{
+ "short": "dan",
+ "lang": "ar",
+ "dir": "rtl",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 61.07,
+ "timingsSource": "aligned:voice.wav (timings.txt, 155 words)",
+ "style": {
+  "font": "CairoCapBlack",
+  "fontFile": "CairoCapBlack.ttf",
+  "fontPx": 104,
+  "yFrac": 0.7,
+  "fill": "#fffaf0",
+  "stroke": "#1e161c",
+  "strokeFrac": 0.16,
+  "maxWidthFrac": 0.86,
+  "pop": false,
+  "fade": 0
+ },
+ "words": [
+  {
+   "word": "مدير",
+   "start": 0.0,
+   "end": 0.19
+  },
+  {
+   "word": "المعمل",
+   "start": 0.19,
+   "end": 0.7
+  },
+  {
+   "word": "مدي",
+   "start": 0.7,
+   "end": 0.98
+  },
+  {
+   "word": "له",
+   "start": 0.98,
+   "end": 1.15
+  },
+  {
+   "word": "كتاب",
+   "start": 1.15,
+   "end": 1.33
+  },
+  {
+   "word": "وقال",
+   "start": 1.33,
+   "end": 1.54
+  },
+  {
+   "word": "له",
+   "start": 1.54,
+   "end": 1.8
+  },
+  {
+   "word": "اقراه",
+   "start": 1.8,
+   "end": 2.16
+  },
+  {
+   "word": "وبعدين",
+   "start": 2.58,
+   "end": 3.03
+  },
+  {
+   "word": "قال",
+   "start": 3.03,
+   "end": 3.18
+  },
+  {
+   "word": "له",
+   "start": 3.18,
+   "end": 3.31
+  },
+  {
+   "word": "إنت",
+   "start": 3.59,
+   "end": 3.77
+  },
+  {
+   "word": "عار",
+   "start": 3.77,
+   "end": 4.02
+  },
+  {
+   "word": "علينا",
+   "start": 4.02,
+   "end": 4.48
+  },
+  {
+   "word": "اطلع",
+   "start": 4.75,
+   "end": 5.17
+  },
+  {
+   "word": "بره",
+   "start": 5.17,
+   "end": 5.48
+  },
+  {
+   "word": "وكل",
+   "start": 5.87,
+   "end": 6.03
+  },
+  {
+   "word": "ده",
+   "start": 6.03,
+   "end": 6.25
+  },
+  {
+   "word": "علشان",
+   "start": 6.25,
+   "end": 6.7
+  },
+  {
+   "word": "بص",
+   "start": 6.7,
+   "end": 6.8
+  },
+  {
+   "word": "في",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "word": "الميكروسكوب",
+   "start": 6.96,
+   "end": 7.81
+  },
+  {
+   "word": "وشاف",
+   "start": 8.16,
+   "end": 8.46
+  },
+  {
+   "word": "حاجة",
+   "start": 8.46,
+   "end": 8.99
+  },
+  {
+   "word": "مستحيلة",
+   "start": 9.05,
+   "end": 9.47
+  },
+  {
+   "word": "الدكتور",
+   "start": 10.39,
+   "end": 11.0
+  },
+  {
+   "word": "دان",
+   "start": 11.0,
+   "end": 11.37
+  },
+  {
+   "word": "لقى",
+   "start": 11.37,
+   "end": 11.63
+  },
+  {
+   "word": "ذرات",
+   "start": 11.63,
+   "end": 11.91
+  },
+  {
+   "word": "مترتبة",
+   "start": 11.98,
+   "end": 12.38
+  },
+  {
+   "word": "بنظام",
+   "start": 12.38,
+   "end": 12.64
+  },
+  {
+   "word": "الكتب",
+   "start": 12.64,
+   "end": 13.01
+  },
+  {
+   "word": "بتقول",
+   "start": 13.01,
+   "end": 13.35
+  },
+  {
+   "word": "إنه",
+   "start": 13.35,
+   "end": 13.53
+  },
+  {
+   "word": "مستحيل",
+   "start": 13.53,
+   "end": 13.91
+  },
+  {
+   "word": "نمط",
+   "start": 14.36,
+   "end": 14.6
+  },
+  {
+   "word": "منتظم",
+   "start": 14.68,
+   "end": 14.96
+  },
+  {
+   "word": "زي",
+   "start": 14.96,
+   "end": 15.16
+  },
+  {
+   "word": "الزخرفة",
+   "start": 15.16,
+   "end": 15.68
+  },
+  {
+   "word": "العربية",
+   "start": 15.68,
+   "end": 16.22
+  },
+  {
+   "word": "بس",
+   "start": 16.62,
+   "end": 16.87
+  },
+  {
+   "word": "عمره",
+   "start": 16.87,
+   "end": 17.15
+  },
+  {
+   "word": "ما",
+   "start": 17.15,
+   "end": 17.26
+  },
+  {
+   "word": "بيتكرر",
+   "start": 17.26,
+   "end": 17.7
+  },
+  {
+   "word": "قال",
+   "start": 18.61,
+   "end": 18.73
+  },
+  {
+   "word": "لهم",
+   "start": 18.73,
+   "end": 18.93
+  },
+  {
+   "word": "أنا",
+   "start": 18.93,
+   "end": 19.14
+  },
+  {
+   "word": "بروفيسور",
+   "start": 19.14,
+   "end": 19.62
+  },
+  {
+   "word": "والحاجة",
+   "start": 20.01,
+   "end": 20.45
+  },
+  {
+   "word": "دي",
+   "start": 20.45,
+   "end": 20.69
+  },
+  {
+   "word": "مش",
+   "start": 20.69,
+   "end": 20.78
+  },
+  {
+   "word": "في",
+   "start": 20.78,
+   "end": 20.88
+  },
+  {
+   "word": "الكتاب",
+   "start": 20.88,
+   "end": 21.15
+  },
+  {
+   "word": "أصلاً",
+   "start": 21.15,
+   "end": 21.51
+  },
+  {
+   "word": "فكانت",
+   "start": 22.1,
+   "end": 22.42
+  },
+  {
+   "word": "النتيجة",
+   "start": 22.42,
+   "end": 22.97
+  },
+  {
+   "word": "منطقية",
+   "start": 23.14,
+   "end": 23.48
+  },
+  {
+   "word": "جداً",
+   "start": 23.48,
+   "end": 23.62
+  },
+  {
+   "word": "الكتاب",
+   "start": 23.97,
+   "end": 24.36
+  },
+  {
+   "word": "صح",
+   "start": 24.36,
+   "end": 24.55
+  },
+  {
+   "word": "والراجل",
+   "start": 24.82,
+   "end": 25.31
+  },
+  {
+   "word": "مطرود",
+   "start": 25.31,
+   "end": 25.54
+  },
+  {
+   "word": "ووصل",
+   "start": 26.51,
+   "end": 26.81
+  },
+  {
+   "word": "الأمر",
+   "start": 26.81,
+   "end": 27.2
+  },
+  {
+   "word": "إن",
+   "start": 27.2,
+   "end": 27.35
+  },
+  {
+   "word": "أشهر",
+   "start": 27.35,
+   "end": 27.53
+  },
+  {
+   "word": "عالم",
+   "start": 27.53,
+   "end": 27.72
+  },
+  {
+   "word": "كيمياء",
+   "start": 27.72,
+   "end": 28.29
+  },
+  {
+   "word": "في",
+   "start": 28.29,
+   "end": 28.38
+  },
+  {
+   "word": "العصر",
+   "start": 28.38,
+   "end": 28.67
+  },
+  {
+   "word": "وخد",
+   "start": 28.92,
+   "end": 29.22
+  },
+  {
+   "word": "نوبل",
+   "start": 29.22,
+   "end": 29.68
+  },
+  {
+   "word": "مرتين",
+   "start": 29.68,
+   "end": 30.05
+  },
+  {
+   "word": "وقف",
+   "start": 30.39,
+   "end": 30.62
+  },
+  {
+   "word": "يقول",
+   "start": 30.62,
+   "end": 30.96
+  },
+  {
+   "word": "ما",
+   "start": 31.18,
+   "end": 31.37
+  },
+  {
+   "word": "فيش",
+   "start": 31.37,
+   "end": 31.57
+  },
+  {
+   "word": "حاجة",
+   "start": 31.57,
+   "end": 31.78
+  },
+  {
+   "word": "اسمها",
+   "start": 31.78,
+   "end": 32.02
+  },
+  {
+   "word": "بلورات",
+   "start": 32.02,
+   "end": 32.34
+  },
+  {
+   "word": "شبه",
+   "start": 32.34,
+   "end": 32.62
+  },
+  {
+   "word": "في",
+   "start": 32.97,
+   "end": 33.11
+  },
+  {
+   "word": "بس",
+   "start": 33.11,
+   "end": 33.34
+  },
+  {
+   "word": "علماء",
+   "start": 33.34,
+   "end": 33.74
+  },
+  {
+   "word": "شبه",
+   "start": 33.74,
+   "end": 34.01
+  },
+  {
+   "word": "وفضل",
+   "start": 34.51,
+   "end": 34.79
+  },
+  {
+   "word": "يكرر",
+   "start": 34.79,
+   "end": 35.0
+  },
+  {
+   "word": "الجملة",
+   "start": 35.0,
+   "end": 35.59
+  },
+  {
+   "word": "دي",
+   "start": 35.59,
+   "end": 35.67
+  },
+  {
+   "word": "في",
+   "start": 35.76,
+   "end": 35.86
+  },
+  {
+   "word": "كل",
+   "start": 35.86,
+   "end": 36.04
+  },
+  {
+   "word": "محاضرة",
+   "start": 36.04,
+   "end": 36.34
+  },
+  {
+   "word": "سنتين",
+   "start": 37.26,
+   "end": 37.59
+  },
+  {
+   "word": "كاملين",
+   "start": 37.59,
+   "end": 38.33
+  },
+  {
+   "word": "ما",
+   "start": 38.33,
+   "end": 38.48
+  },
+  {
+   "word": "حدش",
+   "start": 38.48,
+   "end": 38.67
+  },
+  {
+   "word": "صدقه",
+   "start": 38.67,
+   "end": 38.99
+  },
+  {
+   "word": "ومجلة",
+   "start": 39.44,
+   "end": 39.73
+  },
+  {
+   "word": "رفضت",
+   "start": 39.73,
+   "end": 40.15
+  },
+  {
+   "word": "بحثه",
+   "start": 40.15,
+   "end": 40.28
+  },
+  {
+   "word": "وقالت",
+   "start": 40.28,
+   "end": 40.72
+  },
+  {
+   "word": "مش",
+   "start": 40.93,
+   "end": 41.26
+  },
+  {
+   "word": "مهم",
+   "start": 41.26,
+   "end": 41.59
+  },
+  {
+   "word": "لحد",
+   "start": 42.18,
+   "end": 42.42
+  },
+  {
+   "word": "ما",
+   "start": 42.42,
+   "end": 42.64
+  },
+  {
+   "word": "اتحالف",
+   "start": 42.64,
+   "end": 42.91
+  },
+  {
+   "word": "مع",
+   "start": 42.91,
+   "end": 43.15
+  },
+  {
+   "word": "علماء",
+   "start": 43.15,
+   "end": 43.41
+  },
+  {
+   "word": "مشهورين",
+   "start": 43.41,
+   "end": 43.92
+  },
+  {
+   "word": "فاتنشر",
+   "start": 44.17,
+   "end": 44.69
+  },
+  {
+   "word": "بسرعة",
+   "start": 44.69,
+   "end": 45.05
+  },
+  {
+   "word": "وفجأة",
+   "start": 45.4,
+   "end": 45.71
+  },
+  {
+   "word": "العلماء",
+   "start": 45.71,
+   "end": 46.24
+  },
+  {
+   "word": "بقوا",
+   "start": 46.24,
+   "end": 46.52
+  },
+  {
+   "word": "يتصلوا",
+   "start": 46.52,
+   "end": 46.68
+  },
+  {
+   "word": "بيه",
+   "start": 46.68,
+   "end": 47.03
+  },
+  {
+   "word": "من",
+   "start": 47.03,
+   "end": 47.19
+  },
+  {
+   "word": "كل",
+   "start": 47.19,
+   "end": 47.28
+  },
+  {
+   "word": "العالم",
+   "start": 47.28,
+   "end": 47.61
+  },
+  {
+   "word": "إحنا",
+   "start": 47.86,
+   "end": 48.21
+  },
+  {
+   "word": "كمان",
+   "start": 48.21,
+   "end": 48.55
+  },
+  {
+   "word": "لقيناها",
+   "start": 48.55,
+   "end": 48.93
+  },
+  {
+   "word": "وبعد",
+   "start": 49.64,
+   "end": 50.01
+  },
+  {
+   "word": "تسعة",
+   "start": 50.01,
+   "end": 50.13
+  },
+  {
+   "word": "وعشرين",
+   "start": 50.13,
+   "end": 50.58
+  },
+  {
+   "word": "سنة",
+   "start": 50.58,
+   "end": 50.84
+  },
+  {
+   "word": "خد",
+   "start": 51.1,
+   "end": 51.28
+  },
+  {
+   "word": "نوبل",
+   "start": 51.28,
+   "end": 51.71
+  },
+  {
+   "word": "في",
+   "start": 51.79,
+   "end": 51.9
+  },
+  {
+   "word": "الكيمياء",
+   "start": 51.9,
+   "end": 52.07
+  },
+  {
+   "word": "والمواد",
+   "start": 52.37,
+   "end": 52.76
+  },
+  {
+   "word": "اللي",
+   "start": 52.76,
+   "end": 52.95
+  },
+  {
+   "word": "اكتشفها",
+   "start": 53.02,
+   "end": 53.33
+  },
+  {
+   "word": "بتدخل",
+   "start": 53.4,
+   "end": 53.66
+  },
+  {
+   "word": "دلوقتي",
+   "start": 53.66,
+   "end": 54.12
+  },
+  {
+   "word": "في",
+   "start": 54.23,
+   "end": 54.4
+  },
+  {
+   "word": "الطاسة",
+   "start": 54.4,
+   "end": 54.6
+  },
+  {
+   "word": "اللي",
+   "start": 54.66,
+   "end": 54.86
+  },
+  {
+   "word": "بتطبخ",
+   "start": 54.86,
+   "end": 54.94
+  },
+  {
+   "word": "فيها",
+   "start": 54.94,
+   "end": 55.17
+  },
+  {
+   "word": "والراجل",
+   "start": 56.0,
+   "end": 56.56
+  },
+  {
+   "word": "اللي",
+   "start": 56.66,
+   "end": 57.0
+  },
+  {
+   "word": "اتطرد",
+   "start": 57.0,
+   "end": 57.31
+  },
+  {
+   "word": "علشان",
+   "start": 57.31,
+   "end": 57.67
+  },
+  {
+   "word": "شاف",
+   "start": 57.67,
+   "end": 57.79
+  },
+  {
+   "word": "حاجة",
+   "start": 57.79,
+   "end": 58.02
+  },
+  {
+   "word": "مستحيلة",
+   "start": 58.37,
+   "end": 59.13
+  },
+  {
+   "word": "طلع",
+   "start": 59.44,
+   "end": 59.62
+  },
+  {
+   "word": "هو",
+   "start": 59.62,
+   "end": 59.76
+  },
+  {
+   "word": "الصح",
+   "start": 59.76,
+   "end": 60.01
+  },
+  {
+   "word": "والكتاب",
+   "start": 60.24,
+   "end": 60.56
+  },
+  {
+   "word": "هو",
+   "start": 60.56,
+   "end": 60.66
+  },
+  {
+   "word": "اللي",
+   "start": 60.66,
+   "end": 60.73
+  },
+  {
+   "word": "كان",
+   "start": 60.73,
+   "end": 60.81
+  },
+  {
+   "word": "غلط",
+   "start": 60.81,
+   "end": 60.92
+  }
+ ],
+ "chunks": [
+  {
+   "i": 0,
+   "text": "مدير المعمل",
+   "words": [
+    "مدير",
+    "المعمل"
+   ],
+   "wordStart": 0.0,
+   "wordEnd": 0.7,
+   "showFrom": 0.0,
+   "showTo": 0.7,
+   "frameFrom": 0,
+   "frameTo": 21,
+   "estWidthPx": 713
+  },
+  {
+   "i": 1,
+   "text": "مدي له",
+   "words": [
+    "مدي",
+    "له"
+   ],
+   "wordStart": 0.7,
+   "wordEnd": 1.15,
+   "showFrom": 0.7,
+   "showTo": 1.15,
+   "frameFrom": 21,
+   "frameTo": 34,
+   "estWidthPx": 410
+  },
+  {
+   "i": 2,
+   "text": "كتاب وقال",
+   "words": [
+    "كتاب",
+    "وقال"
+   ],
+   "wordStart": 1.15,
+   "wordEnd": 1.54,
+   "showFrom": 1.15,
+   "showTo": 1.54,
+   "frameFrom": 34,
+   "frameTo": 46,
+   "estWidthPx": 640
+  },
+  {
+   "i": 3,
+   "text": "له اقراه",
+   "words": [
+    "له",
+    "اقراه"
+   ],
+   "wordStart": 1.54,
+   "wordEnd": 2.16,
+   "showFrom": 1.54,
+   "showTo": 2.41,
+   "frameFrom": 46,
+   "frameTo": 72,
+   "estWidthPx": 472
+  },
+  {
+   "i": 4,
+   "text": "وبعدين قال",
+   "words": [
+    "وبعدين",
+    "قال"
+   ],
+   "wordStart": 2.58,
+   "wordEnd": 3.18,
+   "showFrom": 2.58,
+   "showTo": 3.18,
+   "frameFrom": 77,
+   "frameTo": 95,
+   "estWidthPx": 709
+  },
+  {
+   "i": 5,
+   "text": "له",
+   "words": [
+    "له"
+   ],
+   "wordStart": 3.18,
+   "wordEnd": 3.31,
+   "showFrom": 3.18,
+   "showTo": 3.56,
+   "frameFrom": 95,
+   "frameTo": 107,
+   "estWidthPx": 151
+  },
+  {
+   "i": 6,
+   "text": "إنت عار",
+   "words": [
+    "إنت",
+    "عار"
+   ],
+   "wordStart": 3.59,
+   "wordEnd": 4.02,
+   "showFrom": 3.59,
+   "showTo": 4.02,
+   "frameFrom": 108,
+   "frameTo": 121,
+   "estWidthPx": 382
+  },
+  {
+   "i": 7,
+   "text": "علينا",
+   "words": [
+    "علينا"
+   ],
+   "wordStart": 4.02,
+   "wordEnd": 4.48,
+   "showFrom": 4.02,
+   "showTo": 4.73,
+   "frameFrom": 121,
+   "frameTo": 142,
+   "estWidthPx": 367
+  },
+  {
+   "i": 8,
+   "text": "اطلع بره",
+   "words": [
+    "اطلع",
+    "بره"
+   ],
+   "wordStart": 4.75,
+   "wordEnd": 5.48,
+   "showFrom": 4.75,
+   "showTo": 5.73,
+   "frameFrom": 142,
+   "frameTo": 172,
+   "estWidthPx": 506
+  },
+  {
+   "i": 9,
+   "text": "وكل ده",
+   "words": [
+    "وكل",
+    "ده"
+   ],
+   "wordStart": 5.87,
+   "wordEnd": 6.25,
+   "showFrom": 5.87,
+   "showTo": 6.25,
+   "frameFrom": 176,
+   "frameTo": 188,
+   "estWidthPx": 392
+  },
+  {
+   "i": 10,
+   "text": "علشان بص",
+   "words": [
+    "علشان",
+    "بص"
+   ],
+   "wordStart": 6.25,
+   "wordEnd": 6.8,
+   "showFrom": 6.25,
+   "showTo": 6.8,
+   "frameFrom": 188,
+   "frameTo": 204,
+   "estWidthPx": 653
+  },
+  {
+   "i": 11,
+   "text": "في",
+   "words": [
+    "في"
+   ],
+   "wordStart": 6.8,
+   "wordEnd": 6.96,
+   "showFrom": 6.8,
+   "showTo": 6.96,
+   "frameFrom": 204,
+   "frameTo": 209,
+   "estWidthPx": 220
+  },
+  {
+   "i": 12,
+   "text": "الميكروسكوب",
+   "words": [
+    "الميكروسكوب"
+   ],
+   "wordStart": 6.96,
+   "wordEnd": 7.81,
+   "showFrom": 6.96,
+   "showTo": 8.06,
+   "frameFrom": 209,
+   "frameTo": 242,
+   "estWidthPx": 917
+  },
+  {
+   "i": 13,
+   "text": "وشاف حاجة",
+   "words": [
+    "وشاف",
+    "حاجة"
+   ],
+   "wordStart": 8.16,
+   "wordEnd": 8.99,
+   "showFrom": 8.16,
+   "showTo": 9.05,
+   "frameFrom": 245,
+   "frameTo": 272,
+   "estWidthPx": 637
+  },
+  {
+   "i": 14,
+   "text": "مستحيلة",
+   "words": [
+    "مستحيلة"
+   ],
+   "wordStart": 9.05,
+   "wordEnd": 9.47,
+   "showFrom": 9.05,
+   "showTo": 9.72,
+   "frameFrom": 272,
+   "frameTo": 292,
+   "estWidthPx": 644
+  },
+  {
+   "i": 15,
+   "text": "الدكتور دان",
+   "words": [
+    "الدكتور",
+    "دان"
+   ],
+   "wordStart": 10.39,
+   "wordEnd": 11.37,
+   "showFrom": 10.39,
+   "showTo": 11.37,
+   "frameFrom": 312,
+   "frameTo": 341,
+   "estWidthPx": 671
+  },
+  {
+   "i": 16,
+   "text": "لقى ذرات",
+   "words": [
+    "لقى",
+    "ذرات"
+   ],
+   "wordStart": 11.37,
+   "wordEnd": 11.91,
+   "showFrom": 11.37,
+   "showTo": 11.98,
+   "frameFrom": 341,
+   "frameTo": 359,
+   "estWidthPx": 544
+  },
+  {
+   "i": 17,
+   "text": "مترتبة بنظام",
+   "words": [
+    "مترتبة",
+    "بنظام"
+   ],
+   "wordStart": 11.98,
+   "wordEnd": 12.64,
+   "showFrom": 11.98,
+   "showTo": 12.64,
+   "frameFrom": 359,
+   "frameTo": 379,
+   "estWidthPx": 881
+  },
+  {
+   "i": 18,
+   "text": "الكتب بتقول",
+   "words": [
+    "الكتب",
+    "بتقول"
+   ],
+   "wordStart": 12.64,
+   "wordEnd": 13.35,
+   "showFrom": 12.64,
+   "showTo": 13.35,
+   "frameFrom": 379,
+   "frameTo": 400,
+   "estWidthPx": 869
+  },
+  {
+   "i": 19,
+   "text": "إنه مستحيل",
+   "words": [
+    "إنه",
+    "مستحيل"
+   ],
+   "wordStart": 13.35,
+   "wordEnd": 13.91,
+   "showFrom": 13.35,
+   "showTo": 14.16,
+   "frameFrom": 400,
+   "frameTo": 425,
+   "estWidthPx": 784
+  },
+  {
+   "i": 20,
+   "text": "نمط منتظم",
+   "words": [
+    "نمط",
+    "منتظم"
+   ],
+   "wordStart": 14.36,
+   "wordEnd": 14.96,
+   "showFrom": 14.36,
+   "showTo": 14.96,
+   "frameFrom": 431,
+   "frameTo": 449,
+   "estWidthPx": 684
+  },
+  {
+   "i": 21,
+   "text": "زي الزخرفة",
+   "words": [
+    "زي",
+    "الزخرفة"
+   ],
+   "wordStart": 14.96,
+   "wordEnd": 15.68,
+   "showFrom": 14.96,
+   "showTo": 15.68,
+   "frameFrom": 449,
+   "frameTo": 470,
+   "estWidthPx": 633
+  },
+  {
+   "i": 22,
+   "text": "العربية",
+   "words": [
+    "العربية"
+   ],
+   "wordStart": 15.68,
+   "wordEnd": 16.22,
+   "showFrom": 15.68,
+   "showTo": 16.47,
+   "frameFrom": 470,
+   "frameTo": 494,
+   "estWidthPx": 500
+  },
+  {
+   "i": 23,
+   "text": "بس عمره",
+   "words": [
+    "بس",
+    "عمره"
+   ],
+   "wordStart": 16.62,
+   "wordEnd": 17.15,
+   "showFrom": 16.62,
+   "showTo": 17.15,
+   "frameFrom": 499,
+   "frameTo": 514,
+   "estWidthPx": 517
+  },
+  {
+   "i": 24,
+   "text": "ما بيتكرر",
+   "words": [
+    "ما",
+    "بيتكرر"
+   ],
+   "wordStart": 17.15,
+   "wordEnd": 17.7,
+   "showFrom": 17.15,
+   "showTo": 17.95,
+   "frameFrom": 514,
+   "frameTo": 538,
+   "estWidthPx": 622
+  },
+  {
+   "i": 25,
+   "text": "قال لهم",
+   "words": [
+    "قال",
+    "لهم"
+   ],
+   "wordStart": 18.61,
+   "wordEnd": 18.93,
+   "showFrom": 18.61,
+   "showTo": 18.93,
+   "frameFrom": 558,
+   "frameTo": 568,
+   "estWidthPx": 470
+  },
+  {
+   "i": 26,
+   "text": "أنا بروفيسور",
+   "words": [
+    "أنا",
+    "بروفيسور"
+   ],
+   "wordStart": 18.93,
+   "wordEnd": 19.62,
+   "showFrom": 18.93,
+   "showTo": 19.87,
+   "frameFrom": 568,
+   "frameTo": 596,
+   "estWidthPx": 863
+  },
+  {
+   "i": 27,
+   "text": "والحاجة دي",
+   "words": [
+    "والحاجة",
+    "دي"
+   ],
+   "wordStart": 20.01,
+   "wordEnd": 20.69,
+   "showFrom": 20.01,
+   "showTo": 20.69,
+   "frameFrom": 600,
+   "frameTo": 621,
+   "estWidthPx": 619
+  },
+  {
+   "i": 28,
+   "text": "مش في",
+   "words": [
+    "مش",
+    "في"
+   ],
+   "wordStart": 20.69,
+   "wordEnd": 20.88,
+   "showFrom": 20.69,
+   "showTo": 20.88,
+   "frameFrom": 621,
+   "frameTo": 626,
+   "estWidthPx": 464
+  },
+  {
+   "i": 29,
+   "text": "الكتاب أصلاً",
+   "words": [
+    "الكتاب",
+    "أصلاً"
+   ],
+   "wordStart": 20.88,
+   "wordEnd": 21.51,
+   "showFrom": 20.88,
+   "showTo": 21.76,
+   "frameFrom": 626,
+   "frameTo": 653,
+   "estWidthPx": 759
+  },
+  {
+   "i": 30,
+   "text": "فكانت",
+   "words": [
+    "فكانت"
+   ],
+   "wordStart": 22.1,
+   "wordEnd": 22.42,
+   "showFrom": 22.1,
+   "showTo": 22.42,
+   "frameFrom": 663,
+   "frameTo": 673,
+   "estWidthPx": 424
+  },
+  {
+   "i": 31,
+   "text": "النتيجة",
+   "words": [
+    "النتيجة"
+   ],
+   "wordStart": 22.42,
+   "wordEnd": 22.97,
+   "showFrom": 22.42,
+   "showTo": 23.14,
+   "frameFrom": 673,
+   "frameTo": 694,
+   "estWidthPx": 541
+  },
+  {
+   "i": 32,
+   "text": "منطقية جداً",
+   "words": [
+    "منطقية",
+    "جداً"
+   ],
+   "wordStart": 23.14,
+   "wordEnd": 23.62,
+   "showFrom": 23.14,
+   "showTo": 23.87,
+   "frameFrom": 694,
+   "frameTo": 716,
+   "estWidthPx": 714
+  },
+  {
+   "i": 33,
+   "text": "الكتاب صح",
+   "words": [
+    "الكتاب",
+    "صح"
+   ],
+   "wordStart": 23.97,
+   "wordEnd": 24.55,
+   "showFrom": 23.97,
+   "showTo": 24.8,
+   "frameFrom": 719,
+   "frameTo": 744,
+   "estWidthPx": 669
+  },
+  {
+   "i": 34,
+   "text": "والراجل مطرود",
+   "words": [
+    "والراجل",
+    "مطرود"
+   ],
+   "wordStart": 24.82,
+   "wordEnd": 25.54,
+   "showFrom": 24.82,
+   "showTo": 25.79,
+   "frameFrom": 745,
+   "frameTo": 774,
+   "estWidthPx": 770
+  },
+  {
+   "i": 35,
+   "text": "ووصل الأمر",
+   "words": [
+    "ووصل",
+    "الأمر"
+   ],
+   "wordStart": 26.51,
+   "wordEnd": 27.2,
+   "showFrom": 26.51,
+   "showTo": 27.2,
+   "frameFrom": 795,
+   "frameTo": 816,
+   "estWidthPx": 643
+  },
+  {
+   "i": 36,
+   "text": "إن أشهر",
+   "words": [
+    "إن",
+    "أشهر"
+   ],
+   "wordStart": 27.2,
+   "wordEnd": 27.53,
+   "showFrom": 27.2,
+   "showTo": 27.53,
+   "frameFrom": 816,
+   "frameTo": 826,
+   "estWidthPx": 442
+  },
+  {
+   "i": 37,
+   "text": "عالم كيمياء",
+   "words": [
+    "عالم",
+    "كيمياء"
+   ],
+   "wordStart": 27.53,
+   "wordEnd": 28.29,
+   "showFrom": 27.53,
+   "showTo": 28.29,
+   "frameFrom": 826,
+   "frameTo": 849,
+   "estWidthPx": 774
+  },
+  {
+   "i": 38,
+   "text": "في العصر",
+   "words": [
+    "في",
+    "العصر"
+   ],
+   "wordStart": 28.29,
+   "wordEnd": 28.67,
+   "showFrom": 28.29,
+   "showTo": 28.92,
+   "frameFrom": 849,
+   "frameTo": 868,
+   "estWidthPx": 597
+  },
+  {
+   "i": 39,
+   "text": "وخد نوبل",
+   "words": [
+    "وخد",
+    "نوبل"
+   ],
+   "wordStart": 28.92,
+   "wordEnd": 29.68,
+   "showFrom": 28.92,
+   "showTo": 29.68,
+   "frameFrom": 868,
+   "frameTo": 890,
+   "estWidthPx": 531
+  },
+  {
+   "i": 40,
+   "text": "مرتين",
+   "words": [
+    "مرتين"
+   ],
+   "wordStart": 29.68,
+   "wordEnd": 30.05,
+   "showFrom": 29.68,
+   "showTo": 30.3,
+   "frameFrom": 890,
+   "frameTo": 909,
+   "estWidthPx": 401
+  },
+  {
+   "i": 41,
+   "text": "وقف يقول",
+   "words": [
+    "وقف",
+    "يقول"
+   ],
+   "wordStart": 30.39,
+   "wordEnd": 30.96,
+   "showFrom": 30.39,
+   "showTo": 31.18,
+   "frameFrom": 912,
+   "frameTo": 935,
+   "estWidthPx": 661
+  },
+  {
+   "i": 42,
+   "text": "ما فيش",
+   "words": [
+    "ما",
+    "فيش"
+   ],
+   "wordStart": 31.18,
+   "wordEnd": 31.57,
+   "showFrom": 31.18,
+   "showTo": 31.57,
+   "frameFrom": 935,
+   "frameTo": 947,
+   "estWidthPx": 503
+  },
+  {
+   "i": 43,
+   "text": "حاجة اسمها",
+   "words": [
+    "حاجة",
+    "اسمها"
+   ],
+   "wordStart": 31.57,
+   "wordEnd": 32.02,
+   "showFrom": 31.57,
+   "showTo": 32.02,
+   "frameFrom": 947,
+   "frameTo": 961,
+   "estWidthPx": 646
+  },
+  {
+   "i": 44,
+   "text": "بلورات شبه",
+   "words": [
+    "بلورات",
+    "شبه"
+   ],
+   "wordStart": 32.02,
+   "wordEnd": 32.62,
+   "showFrom": 32.02,
+   "showTo": 32.87,
+   "frameFrom": 961,
+   "frameTo": 986,
+   "estWidthPx": 755
+  },
+  {
+   "i": 45,
+   "text": "في بس",
+   "words": [
+    "في",
+    "بس"
+   ],
+   "wordStart": 32.97,
+   "wordEnd": 33.34,
+   "showFrom": 32.97,
+   "showTo": 33.34,
+   "frameFrom": 989,
+   "frameTo": 1000,
+   "estWidthPx": 483
+  },
+  {
+   "i": 46,
+   "text": "علماء شبه",
+   "words": [
+    "علماء",
+    "شبه"
+   ],
+   "wordStart": 33.34,
+   "wordEnd": 34.01,
+   "showFrom": 33.34,
+   "showTo": 34.26,
+   "frameFrom": 1000,
+   "frameTo": 1028,
+   "estWidthPx": 658
+  },
+  {
+   "i": 47,
+   "text": "وفضل يكرر",
+   "words": [
+    "وفضل",
+    "يكرر"
+   ],
+   "wordStart": 34.51,
+   "wordEnd": 35.0,
+   "showFrom": 34.51,
+   "showTo": 35.0,
+   "frameFrom": 1035,
+   "frameTo": 1050,
+   "estWidthPx": 704
+  },
+  {
+   "i": 48,
+   "text": "الجملة دي",
+   "words": [
+    "الجملة",
+    "دي"
+   ],
+   "wordStart": 35.0,
+   "wordEnd": 35.67,
+   "showFrom": 35.0,
+   "showTo": 35.76,
+   "frameFrom": 1050,
+   "frameTo": 1073,
+   "estWidthPx": 597
+  },
+  {
+   "i": 49,
+   "text": "في كل",
+   "words": [
+    "في",
+    "كل"
+   ],
+   "wordStart": 35.76,
+   "wordEnd": 36.04,
+   "showFrom": 35.76,
+   "showTo": 36.04,
+   "frameFrom": 1073,
+   "frameTo": 1081,
+   "estWidthPx": 419
+  },
+  {
+   "i": 50,
+   "text": "محاضرة",
+   "words": [
+    "محاضرة"
+   ],
+   "wordStart": 36.04,
+   "wordEnd": 36.34,
+   "showFrom": 36.04,
+   "showTo": 36.59,
+   "frameFrom": 1081,
+   "frameTo": 1098,
+   "estWidthPx": 431
+  },
+  {
+   "i": 51,
+   "text": "سنتين",
+   "words": [
+    "سنتين"
+   ],
+   "wordStart": 37.26,
+   "wordEnd": 37.59,
+   "showFrom": 37.26,
+   "showTo": 37.59,
+   "frameFrom": 1118,
+   "frameTo": 1128,
+   "estWidthPx": 505
+  },
+  {
+   "i": 52,
+   "text": "كاملين ما",
+   "words": [
+    "كاملين",
+    "ما"
+   ],
+   "wordStart": 37.59,
+   "wordEnd": 38.48,
+   "showFrom": 37.59,
+   "showTo": 38.48,
+   "frameFrom": 1128,
+   "frameTo": 1154,
+   "estWidthPx": 616
+  },
+  {
+   "i": 53,
+   "text": "حدش صدقه",
+   "words": [
+    "حدش",
+    "صدقه"
+   ],
+   "wordStart": 38.48,
+   "wordEnd": 38.99,
+   "showFrom": 38.48,
+   "showTo": 39.24,
+   "frameFrom": 1154,
+   "frameTo": 1177,
+   "estWidthPx": 650
+  },
+  {
+   "i": 54,
+   "text": "ومجلة رفضت",
+   "words": [
+    "ومجلة",
+    "رفضت"
+   ],
+   "wordStart": 39.44,
+   "wordEnd": 40.15,
+   "showFrom": 39.44,
+   "showTo": 40.15,
+   "frameFrom": 1183,
+   "frameTo": 1204,
+   "estWidthPx": 766
+  },
+  {
+   "i": 55,
+   "text": "بحثه وقالت",
+   "words": [
+    "بحثه",
+    "وقالت"
+   ],
+   "wordStart": 40.15,
+   "wordEnd": 40.72,
+   "showFrom": 40.15,
+   "showTo": 40.93,
+   "frameFrom": 1204,
+   "frameTo": 1228,
+   "estWidthPx": 738
+  },
+  {
+   "i": 56,
+   "text": "مش مهم",
+   "words": [
+    "مش",
+    "مهم"
+   ],
+   "wordStart": 40.93,
+   "wordEnd": 41.59,
+   "showFrom": 40.93,
+   "showTo": 41.84,
+   "frameFrom": 1228,
+   "frameTo": 1255,
+   "estWidthPx": 467
+  },
+  {
+   "i": 57,
+   "text": "لحد ما",
+   "words": [
+    "لحد",
+    "ما"
+   ],
+   "wordStart": 42.18,
+   "wordEnd": 42.64,
+   "showFrom": 42.18,
+   "showTo": 42.64,
+   "frameFrom": 1265,
+   "frameTo": 1279,
+   "estWidthPx": 339
+  },
+  {
+   "i": 58,
+   "text": "اتحالف مع",
+   "words": [
+    "اتحالف",
+    "مع"
+   ],
+   "wordStart": 42.64,
+   "wordEnd": 43.15,
+   "showFrom": 42.64,
+   "showTo": 43.15,
+   "frameFrom": 1279,
+   "frameTo": 1294,
+   "estWidthPx": 595
+  },
+  {
+   "i": 59,
+   "text": "علماء",
+   "words": [
+    "علماء"
+   ],
+   "wordStart": 43.15,
+   "wordEnd": 43.41,
+   "showFrom": 43.15,
+   "showTo": 43.41,
+   "frameFrom": 1294,
+   "frameTo": 1302,
+   "estWidthPx": 322
+  },
+  {
+   "i": 60,
+   "text": "مشهورين",
+   "words": [
+    "مشهورين"
+   ],
+   "wordStart": 43.41,
+   "wordEnd": 43.92,
+   "showFrom": 43.41,
+   "showTo": 44.17,
+   "frameFrom": 1302,
+   "frameTo": 1325,
+   "estWidthPx": 590
+  },
+  {
+   "i": 61,
+   "text": "فاتنشر",
+   "words": [
+    "فاتنشر"
+   ],
+   "wordStart": 44.17,
+   "wordEnd": 44.69,
+   "showFrom": 44.17,
+   "showTo": 44.69,
+   "frameFrom": 1325,
+   "frameTo": 1341,
+   "estWidthPx": 515
+  },
+  {
+   "i": 62,
+   "text": "بسرعة",
+   "words": [
+    "بسرعة"
+   ],
+   "wordStart": 44.69,
+   "wordEnd": 45.05,
+   "showFrom": 44.69,
+   "showTo": 45.3,
+   "frameFrom": 1341,
+   "frameTo": 1359,
+   "estWidthPx": 419
+  },
+  {
+   "i": 63,
+   "text": "وفجأة العلماء",
+   "words": [
+    "وفجأة",
+    "العلماء"
+   ],
+   "wordStart": 45.4,
+   "wordEnd": 46.24,
+   "showFrom": 45.4,
+   "showTo": 46.24,
+   "frameFrom": 1362,
+   "frameTo": 1387,
+   "estWidthPx": 823
+  },
+  {
+   "i": 64,
+   "text": "بقوا يتصلوا",
+   "words": [
+    "بقوا",
+    "يتصلوا"
+   ],
+   "wordStart": 46.24,
+   "wordEnd": 46.68,
+   "showFrom": 46.24,
+   "showTo": 46.68,
+   "frameFrom": 1387,
+   "frameTo": 1400,
+   "estWidthPx": 847
+  },
+  {
+   "i": 65,
+   "text": "بيه من",
+   "words": [
+    "بيه",
+    "من"
+   ],
+   "wordStart": 46.68,
+   "wordEnd": 47.19,
+   "showFrom": 46.68,
+   "showTo": 47.19,
+   "frameFrom": 1400,
+   "frameTo": 1416,
+   "estWidthPx": 452
+  },
+  {
+   "i": 66,
+   "text": "كل العالم",
+   "words": [
+    "كل",
+    "العالم"
+   ],
+   "wordStart": 47.19,
+   "wordEnd": 47.61,
+   "showFrom": 47.19,
+   "showTo": 47.86,
+   "frameFrom": 1416,
+   "frameTo": 1436,
+   "estWidthPx": 574
+  },
+  {
+   "i": 67,
+   "text": "إحنا كمان",
+   "words": [
+    "إحنا",
+    "كمان"
+   ],
+   "wordStart": 47.86,
+   "wordEnd": 48.55,
+   "showFrom": 47.86,
+   "showTo": 48.55,
+   "frameFrom": 1436,
+   "frameTo": 1456,
+   "estWidthPx": 542
+  },
+  {
+   "i": 68,
+   "text": "لقيناها",
+   "words": [
+    "لقيناها"
+   ],
+   "wordStart": 48.55,
+   "wordEnd": 48.93,
+   "showFrom": 48.55,
+   "showTo": 49.18,
+   "frameFrom": 1456,
+   "frameTo": 1475,
+   "estWidthPx": 520
+  },
+  {
+   "i": 69,
+   "text": "وبعد تسعة",
+   "words": [
+    "وبعد",
+    "تسعة"
+   ],
+   "wordStart": 49.64,
+   "wordEnd": 50.13,
+   "showFrom": 49.64,
+   "showTo": 50.13,
+   "frameFrom": 1489,
+   "frameTo": 1504,
+   "estWidthPx": 677
+  },
+  {
+   "i": 70,
+   "text": "وعشرين سنة",
+   "words": [
+    "وعشرين",
+    "سنة"
+   ],
+   "wordStart": 50.13,
+   "wordEnd": 50.84,
+   "showFrom": 50.13,
+   "showTo": 51.09,
+   "frameFrom": 1504,
+   "frameTo": 1533,
+   "estWidthPx": 823
+  },
+  {
+   "i": 71,
+   "text": "خد نوبل",
+   "words": [
+    "خد",
+    "نوبل"
+   ],
+   "wordStart": 51.1,
+   "wordEnd": 51.71,
+   "showFrom": 51.1,
+   "showTo": 51.79,
+   "frameFrom": 1533,
+   "frameTo": 1554,
+   "estWidthPx": 464
+  },
+  {
+   "i": 72,
+   "text": "في الكيمياء",
+   "words": [
+    "في",
+    "الكيمياء"
+   ],
+   "wordStart": 51.79,
+   "wordEnd": 52.07,
+   "showFrom": 51.79,
+   "showTo": 52.32,
+   "frameFrom": 1554,
+   "frameTo": 1570,
+   "estWidthPx": 856
+  },
+  {
+   "i": 73,
+   "text": "والمواد اللي",
+   "words": [
+    "والمواد",
+    "اللي"
+   ],
+   "wordStart": 52.37,
+   "wordEnd": 52.95,
+   "showFrom": 52.37,
+   "showTo": 53.02,
+   "frameFrom": 1571,
+   "frameTo": 1591,
+   "estWidthPx": 748
+  },
+  {
+   "i": 74,
+   "text": "اكتشفها",
+   "words": [
+    "اكتشفها"
+   ],
+   "wordStart": 53.02,
+   "wordEnd": 53.33,
+   "showFrom": 53.02,
+   "showTo": 53.4,
+   "frameFrom": 1591,
+   "frameTo": 1602,
+   "estWidthPx": 604
+  },
+  {
+   "i": 75,
+   "text": "بتدخل دلوقتي",
+   "words": [
+    "بتدخل",
+    "دلوقتي"
+   ],
+   "wordStart": 53.4,
+   "wordEnd": 54.12,
+   "showFrom": 53.4,
+   "showTo": 54.23,
+   "frameFrom": 1602,
+   "frameTo": 1627,
+   "estWidthPx": 919
+  },
+  {
+   "i": 76,
+   "text": "في الطاسة",
+   "words": [
+    "في",
+    "الطاسة"
+   ],
+   "wordStart": 54.23,
+   "wordEnd": 54.6,
+   "showFrom": 54.23,
+   "showTo": 54.66,
+   "frameFrom": 1627,
+   "frameTo": 1640,
+   "estWidthPx": 710
+  },
+  {
+   "i": 77,
+   "text": "اللي بتطبخ",
+   "words": [
+    "اللي",
+    "بتطبخ"
+   ],
+   "wordStart": 54.66,
+   "wordEnd": 54.94,
+   "showFrom": 54.66,
+   "showTo": 54.94,
+   "frameFrom": 1640,
+   "frameTo": 1648,
+   "estWidthPx": 773
+  },
+  {
+   "i": 78,
+   "text": "فيها",
+   "words": [
+    "فيها"
+   ],
+   "wordStart": 54.94,
+   "wordEnd": 55.17,
+   "showFrom": 54.94,
+   "showTo": 55.42,
+   "frameFrom": 1648,
+   "frameTo": 1663,
+   "estWidthPx": 332
+  },
+  {
+   "i": 79,
+   "text": "والراجل اللي",
+   "words": [
+    "والراجل",
+    "اللي"
+   ],
+   "wordStart": 56.0,
+   "wordEnd": 57.0,
+   "showFrom": 56.0,
+   "showTo": 57.0,
+   "frameFrom": 1680,
+   "frameTo": 1710,
+   "estWidthPx": 743
+  },
+  {
+   "i": 80,
+   "text": "اتطرد علشان",
+   "words": [
+    "اتطرد",
+    "علشان"
+   ],
+   "wordStart": 57.0,
+   "wordEnd": 57.67,
+   "showFrom": 57.0,
+   "showTo": 57.67,
+   "frameFrom": 1710,
+   "frameTo": 1730,
+   "estWidthPx": 751
+  },
+  {
+   "i": 81,
+   "text": "شاف حاجة",
+   "words": [
+    "شاف",
+    "حاجة"
+   ],
+   "wordStart": 57.67,
+   "wordEnd": 58.02,
+   "showFrom": 57.67,
+   "showTo": 58.27,
+   "frameFrom": 1730,
+   "frameTo": 1748,
+   "estWidthPx": 570
+  },
+  {
+   "i": 82,
+   "text": "مستحيلة",
+   "words": [
+    "مستحيلة"
+   ],
+   "wordStart": 58.37,
+   "wordEnd": 59.13,
+   "showFrom": 58.37,
+   "showTo": 59.38,
+   "frameFrom": 1751,
+   "frameTo": 1781,
+   "estWidthPx": 644
+  },
+  {
+   "i": 83,
+   "text": "طلع هو",
+   "words": [
+    "طلع",
+    "هو"
+   ],
+   "wordStart": 59.44,
+   "wordEnd": 59.76,
+   "showFrom": 59.44,
+   "showTo": 59.76,
+   "frameFrom": 1783,
+   "frameTo": 1793,
+   "estWidthPx": 394
+  },
+  {
+   "i": 84,
+   "text": "الصح",
+   "words": [
+    "الصح"
+   ],
+   "wordStart": 59.76,
+   "wordEnd": 60.01,
+   "showFrom": 59.76,
+   "showTo": 60.24,
+   "frameFrom": 1793,
+   "frameTo": 1807,
+   "estWidthPx": 318
+  },
+  {
+   "i": 85,
+   "text": "والكتاب هو",
+   "words": [
+    "والكتاب",
+    "هو"
+   ],
+   "wordStart": 60.24,
+   "wordEnd": 60.66,
+   "showFrom": 60.24,
+   "showTo": 60.66,
+   "frameFrom": 1807,
+   "frameTo": 1820,
+   "estWidthPx": 676
+  },
+  {
+   "i": 86,
+   "text": "اللي كان",
+   "words": [
+    "اللي",
+    "كان"
+   ],
+   "wordStart": 60.66,
+   "wordEnd": 60.81,
+   "showFrom": 60.66,
+   "showTo": 60.81,
+   "frameFrom": 1820,
+   "frameTo": 1824,
+   "estWidthPx": 544
+  },
+  {
+   "i": 87,
+   "text": "غلط",
+   "words": [
+    "غلط"
+   ],
+   "wordStart": 60.81,
+   "wordEnd": 60.92,
+   "showFrom": 60.81,
+   "showTo": 61.07,
+   "frameFrom": 1824,
+   "frameTo": 1832,
+   "estWidthPx": 232
+  }
+ ],
+ "widthSplits": [
+  "في الميكروسكوب",
+  "فكانت النتيجة",
+  "سنتين كاملين",
+  "علماء مشهورين",
+  "فاتنشر بسرعة",
+  "اكتشفها بتدخل"
+ ]
+}
