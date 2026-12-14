@@ -5,7 +5,7 @@
 export const ROOMS = ['office', 'lab', 'labclose', 'dome', 'office', 'corridor',
   'hall', 'hall', 'hall', 'journal', 'press', 'phones', 'nobel', 'kitchen', 'office'];
 // the hard cuts of the locked film (shots in film.mjs): light steps on these, never blends
-export const CUTS = [5.6, 10.3, 14.3, 18.5, 22.0, 26.4, 30.3, 34.4, 39.3, 42.1, 45.3, 49.5, 52.3, 55.9];
+export const CUTS = [1.8, 3.59, 5.87, 6.96, 8.16, 9.05, 10.39, 11.63, 13.01, 14.36, 15.68, 16.87, 18.61, 20.01, 22.1, 23.97, 24.82, 26.51, 28.92, 30.39, 31.18, 33.34, 34.51, 35.86, 37.26, 38.33, 39.44, 40.28, 42.18, 43.41, 44.69, 45.4, 47.03, 47.86, 49.64, 51.1, 52.37, 53.4, 54.4, 56.0, 58.37]; // v4 D4: every shot cut, not old scene cuts
 export const zones = () => Object.fromEntries(ROOMS.map((_, i) => ['r' + i, [i * 100, 0]]));
 // one settings object per room from a per-kind preset table; a preset may be a
 // function of the room index when it needs world coordinates (particle bursts)

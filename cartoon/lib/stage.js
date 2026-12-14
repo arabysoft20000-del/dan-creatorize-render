@@ -256,7 +256,7 @@ export function createStage({ canvas, setStyle = true } = {}) {
       const stack = capStack(fams, '"Segoe UI Black", "Arial Black", "Segoe UI", Arial, sans-serif');
       let fs = Math.round(wide ? H * .085 : W * (ar ? .096 : .118)); g.font = `900 ${fs}px ${stack}`; // EM: 127px overflows Arabic pairs; 104px fits <=86%
       const tw = g.measureText(text.text).width; if (tw > W * .86) { fs = Math.floor(fs * W * .86 / tw); }
-      g.save(); g.translate(W / 2, H * (wide ? .8 : .7)); g.scale(pop, pop);
+      g.save(); g.translate(W / 2, H * (wide ? .8 : .76)); g.scale(pop, pop);
       g.font = `900 ${fs}px ${stack}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
       if (ar) g.direction = 'rtl'; // EM: logical-order string, canvas bidi/shaping joins letters; never pre-reverse
       g.lineWidth = fs * (ar ? .16 : .26); g.strokeStyle = '#1e161c'; g.strokeText(text.text, 0, 0); // EM: .16, .26 fills Arabic counters (strokeText was inside the comment in stage-arabic.patch — fixed here)

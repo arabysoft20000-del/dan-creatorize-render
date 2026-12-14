@@ -47,10 +47,7 @@ try {
   // performing principal; quoted beats go to their speaker (col6a «الكتاب
   // صح», mgr15 accuses, dan15 «طلع هو الصح…غلط»). S5 owner is mgr5 (the
   // professor speaks; dan5 gestures/reacts) — flagged for Araby's verdict.
-  const OWNERS = [['mgr1', 16], ['dan2', 9], ['dan3', 10], ['dan4', 9], ['mgr5', 10],
-    ['dan6', 4], ['col6a', 2], ['dan6', 2], ['paul7', 11], ['paul8', 12], ['paul9', 12],
-    ['ed10', 6], ['dan11', 8], ['dan12', 11], ['dan13', 8], ['dan14', 10],
-    ['mgr15', 7], ['dan15', 8]];
+  const OWNERS = film.OWNERS; // v4: owners live in film.mjs (self-contained film)
   let at = 0;
   const lines = OWNERS.map(([who, n]) => ({ who,
     text: words.slice(at, at += n).map(w => w.word).join(' ') }));

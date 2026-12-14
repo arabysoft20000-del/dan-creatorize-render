@@ -11,7 +11,7 @@ import { zones, roomPlaces, CUTS } from './places.mjs';
 const PLACES = {
   // office: hard-ish window key from the left, warm lit side, neutral shadow
   office: { exposure: 1, sat: .96, keyTint: [1, .96, .88], hard: .58, front: .05,
-    rim: .65, rimFill: .5, low: .56, chest: .36, floor: [.66, .62, .58], keyMin: [.99, .96, .90],
+    rim: .65, rimFill: .5, low: .56, chest: .36, floor: [.70, .66, .62], keyMin: [.99, .96, .90],
     aerial: { color: [.84, .76, .62], density: .012, max: .14 } },
   // lab: cooler key, the board's gold is the fill/rim side
   lab: { exposure: 1, sat: .94, keyTint: [.94, .98, 1.02], fillTint: [1.04, .98, .86], hard: .52, front: .05,
@@ -34,7 +34,7 @@ const PLACES = {
     aerial: { color: [.80, .66, .56], density: .014, max: .16 } },
   // journal: grey window, drained colour, the rejection reads cold
   journal: { exposure: .97, sat: .84, keyTint: [.95, .98, 1.02], hard: .56, front: .05,
-    rim: .55, rimFill: .45, low: .53, chest: .36, floor: [.61, .63, .65], keyMin: [.94, .97, 1.0],
+    rim: .55, rimFill: .45, low: .53, chest: .36, floor: [.68, .70, .72], keyMin: [.94, .97, 1.0],
     aerial: { color: [.72, .76, .79], density: .012, max: .14 } },
   // press: warm window again, colour back in the faces
   press: { exposure: 1.01, sat: .98, keyTint: [1, .96, .88], hard: .52, front: .05,
