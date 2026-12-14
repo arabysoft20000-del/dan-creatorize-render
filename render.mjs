@@ -29,7 +29,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const [start, end, outDir] = [+(process.argv[2] || 0), +(process.argv[3] || 1832), path.resolve(process.argv[4] || 'frames')];
 const W = +(process.env.W || 360), H = +(process.env.H || 640);
 const CAPTIONS = process.env.CAPTIONS !== '0';
-const EXPECT = { frames: 1832, fps: 30, dur: 61.07 }; // voice length, endHold:false
+const EXPECT = { frames: 1837, fps: 30, dur: 61.22 }; // engine floor: lastWord 60.92 + .3 (end.js); workflow renders 0..1831, assembly trims to voice 61.07s/1832f
 
 const hostPage = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#000">
 <script type="module">
