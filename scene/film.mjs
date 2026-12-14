@@ -1,7 +1,8 @@
 // Dan Shechtman short — Stage 1 Build on the extracted Creatorize cartoon engine.
 // v2: Opus 5.5 wrote camera/pan/env code in small chunks, integrated verbatim below (2026-12-14).
 // Original engine API verbatim: one mega-set, 15 rooms at x = i*100, hard cuts
-// on the voice, glide/push inside each shot, in-world signs as stamps.
+// on the voice, glide/push inside each shot. v5 (Araby 2026-12-14): NO_SLOP
+// literally — no red verdict plaques; place/date labels + physical evidence only.
 // Voice is the clock: every beat below is keyed to timings.txt word times.
 // No voice file in this folder (captions/audio are a later stage).
 // Stage 3 (environment overhaul): richer sets/materials/ground only — cast,
@@ -120,18 +121,19 @@ function officeDress(i) { bankerLamp(i, 1.95, 1.15, -1.72); paperStack(i, -.15, 
   filingCabinet(i, -5.15, -2.35); B(i, [.62, .16, .5], 3.4, 1.72, -2.2, '#2b2026');          // hat on the coat stand
   B(i, [1.5, 2.0, .1], 3.1, 2.9, -2.9, '#2f4a5e'); B(i, [1.25, 1.75, .12], 3.1, 3.02, -2.88, '#d8e2dc'); }  // framed chart
 
-// S1 office expulsion / S15 loop office (same dressing, stamp differs)
-for (const [i, stamp] of [[0, null], [14, 'WRONG']]) room(i, { wall: '#e3d3ae', sign: 'LAB DIRECTOR', shelfR: true, ground: 'boards', floor: '#b08a5e', tile: 3.2,
+// S1 office expulsion / S15 loop office (same dressing; v5: no verdict plaque —
+// S15 carries the 10-dot evidence board on the wall instead, added below)
+for (const i of [0, 14]) room(i, { wall: '#e3d3ae', sign: 'LAB DIRECTOR', shelfR: true, ground: 'boards', floor: '#b08a5e', tile: 3.2,
   wains: '#4a5a48', rug: '#8a3a34', glass: '#b8c8c0', tables: [[0, -1.35, 4.2]], stools: [[-2.6, .6]],
-  signs: [...(stamp ? [[stamp, 0, 3.35, 3.8, 1.15, '#f6f0e0', '#b02020']] : [['READ IT', 0, 3.6, 3.6, .9]]),
-    ['MATERIALS LAB', -1.7, 4.35, 2.4, .6, '#2f4a5e', '#f0e6cc']],
+  signs: [['MATERIALS LAB', -1.7, 4.35, 2.4, .6, '#2f4a5e', '#f0e6cc']],
   boxes: [[[1.2, .5, .9], -1.4, 1.15, -.6, '#a8402f'], [[.9, .35, .7], 1.5, 1.15, -.7, '#2f5a7a'],
     [[.5, 1.5, .5], 3.4, 0, -2.2, '#7a8a7a', 'cyl'], [[1.4, 1.0, 1.1], -3.6, 0, .4, '#c8a870', null, 'planks']] });
 officeDress(0); officeDress(14);
+dots(14, 0, 2.55); // v5 finale evidence: the pattern itself on the office wall
 // S2 corridor -> lab bench, microscope
 room(1, { wall: '#cfd8c8', sign: 'LAB · 1982', jars: true, floor: '#c2cec0', tile: 1.8, wains: '#3e5a54',
   glass: '#a8c8d8', counters: [[1.8, -1.6, 6.5]], stools: [[1.8, -.2]],
-  signs: [['AL–Mn', -2.3, 3.9, 2.4, .75, '#22303c', '#ffe9a0'], ['SAMPLE 7', 2.0, 3.9, 2.2, .7]],
+  signs: [['AL–Mn', -2.3, 3.9, 2.4, .75, '#22303c', '#ffe9a0'], ['SAMPLE 7', 2.0, 3.9, 2.2, .7, '#f2ead8', '#2f4a5e']],
   boxes: [[[.8, .8, .8], -3.4, 1.25, -1.7, '#9ab8c8'], [[.6, 1.1, .6], 4.4, 1.25, -1.7, '#c89858', 'cyl'],
     [[2.2, 1.6, .2], -3.4, 2.6, -2.85, '#2e4038']] });
 microscope(1, .95, -1.0); // v4: beside Dan's face, on counter edge
@@ -140,14 +142,14 @@ gasBottles(1, -5.35, -2.35); beakers(1, 3.35, 1.25, -1.95);
 B(1, [7.5, .16, .16], 1.4, 6.55, -2.82, '#8fa9bc'); B(1, [.34, .34, .2], 4.9, 6.42, -2.8, '#c84a3a', 'cyl');  // wall pipe + valve
 // S3 lab close: 10-dot board vs the book
 room(2, { wall: '#d8dcc4', sign: 'DIFFRACTION', jars: true, floor: '#b8c2ae', tile: 1.8, wains: '#3e5a54', counters: [[0, -1.7, 7]],
-  signs: [['IMPOSSIBLE', 1.6, 3.2, 2.8, .85, '#f6f0e0', '#b02020'], ['5-FOLD?', -2.5, 4.5, 2.2, .75, '#22303c', '#ffe9a0']] });
+  signs: [['5-FOLD', -2.5, 4.5, 2.2, .75, '#22303c', '#ffe9a0'], ['AL–Mn', 2.3, 4.5, 2.0, .7, '#22303c', '#ffe9a0']] });
 dots(2, -.6, 2.7); microscope(2, 2.6, -1.6);
 beakers(2, -3.5, 1.25, -1.95); B(2, [7, .05, .55], 0, 0, -.55, '#c8a03a', null, 'stripes');   // hazard line
 for (let n = 0; n < 5; n++) B(2, [.5, .07, .07], 1.35 - n * .42, 1.95 + n * .3, -2.5, '#2b2026');  // stepped cable to the screen
 B(2, [2.2, 1.5, .1], -4.35, 3.1, -2.9, '#2e4038');                        // chalkboard
 for (let n = 0; n < 4; n++) B(2, [1.7 - n * .25, .06, .05], -4.45, 4.25 - n * .32, -2.83, '#e8f0e8');
 // S4 dome: stepped arch + star pattern, never repeats
-room(3, { wall: '#e8dcbc', sign: 'NEVER REPEATS', win: false, ground: 'paving', floor: '#d8c096', tile: 3,
+room(3, { wall: '#e8dcbc', sign: 'PATTERN', win: false, ground: 'paving', floor: '#d8c096', tile: 3,
   wallTex: 'brick', wains: '#7a5a3a', rug: '#2a3a5e',
   signs: [['✦ ✦ ✦ ✦ ✦', 0, 4.55, 3.8, .85, '#2a3a5e', '#ffe9a0'], ['✦ ✦ ✦ ✦', 0, 3.55, 3.2, .8, '#2a3a5e', '#ffe9a0'],
     ['ARABESQUE', -2.7, 2.2, 2.4, .7, '#7a2e4a', '#f0d890']] });
@@ -162,12 +164,13 @@ B(3, [2.6, .06, 2.6], 0, 0, .9, '#7a2e4a', 'cyl');                        // flo
 // S5 office: professor vs the book
 room(4, { wall: '#e3d3ae', sign: 'LAB DIRECTOR', shelfR: true, ground: 'boards', floor: '#b08a5e', tile: 3.2,
   wains: '#4a5a48', rug: '#8a3a34', glass: '#b8c8c0', tables: [[.6, -1.35, 4.2]],
-  signs: [['NOT IN THE BOOK', 0, 3.5, 4.4, .95, '#f6f0e0', '#b02020']] });
+  signs: [['MATERIALS LAB', -1.7, 4.35, 2.4, .6, '#2f4a5e', '#f0e6cc']] });
+frameArt(4, .4, 3.0, 3.4, 1.9, '#22303c', true); // v5: dot-pattern chart, not a verdict
 bankerLamp(4, 2.55, 1.15, -1.72); paperStack(4, .1, 1.15, -1.75, 4); filingCabinet(4, -5.15, -2.35);
 // S6 corridor out: the book is right
 room(5, { wall: '#d8cfc0', sign: 'CORRIDOR', doorX: -5.8, shelfL: false, ground: 'paving', floor: '#cbb894',
   tile: 2.6, wallTex: 'brick', wains: '#5a4a3a', rug: '#6a3a3a',
-  signs: [['THE BOOK IS RIGHT', .6, 3.8, 4.6, .95, '#f6f0e0', '#8a2a2a'], ['EXIT →', -5.8, 3.9, 2.2, .75, '#2f5a3e', '#f0e6cc']],
+  signs: [['EXIT →', -5.8, 3.9, 2.2, .75, '#2f5a3e', '#f0e6cc']],
   boxes: [[[1.3, 1.0, 1.1], 3.8, 0, .2, '#c8a870', null, 'planks'], [[.9, .7, .9], 3.7, 1.0, .2, '#b89868', null, 'planks', 18]] });
 noticeBoard(5, 2.4, 1.55); B(5, [1.95, 3.8, .14], 6.1, 0, -2.9, '#4a3226');
 B(5, [1.6, 3.6, .16], 6.1, 0, -2.87, '#6b4a32', null, 'planks'); B(5, [.14, .14, .12], 6.65, 1.6, -2.78, '#d9a832');
@@ -182,37 +185,40 @@ lectern(6, 2.1, -1.6); footlights(6); valance(6, '#7a3040');
 // S8 Pauling lecture
 room(7, { wall: '#d9c4b0', sign: 'LECTURE', win: false, shelfL: false, ground: 'boards', floor: '#9a7248',
   tile: 3.4, wains: '#5a3436', rug: '#7a3040', benches: [[-3.6, 2.2, 4.4, 24], [3.6, 2.2, 4.4, -24]],
-  signs: [['NO QUASICRYSTALS', 0, 4.2, 4.0, .95, '#f6f0e0', '#b02020'], ['ONLY SCIENTISTS…', 0, 3.0, 3.6, .8]] });
+  signs: [['CHEMISTRY', 0, 4.35, 3.0, .8, '#2f4a5e', '#f0e6cc']] });
+frameArt(7, -2.9, 3.1, 2.6, 1.7, '#2e4038', false); // chalkboard, lines only
 curtain(7, '#7a3040');
 lectern(7, 2.1, -1.6); footlights(7); valance(7, '#7a3040');
 // S9 lecture loop + calendar years
 room(8, { wall: '#d9c4b0', sign: 'LECTURE', win: false, shelfL: false, ground: 'boards', floor: '#9a7248',
   tile: 3.4, wains: '#5a3436', rug: '#7a3040', benches: [[-3.6, 2.2, 4.4, 24], [3.6, 2.2, 4.4, -24]],
   signs: [['1984', 2.6, 4.4, 1.9, .8, '#f6f0e0', '#2f4a5e'], ['1985', 2.6, 3.4, 1.9, .8, '#f6f0e0', '#2f4a5e'],
-    ['1986', 2.6, 2.4, 1.9, .8, '#f6f0e0', '#b02020'], ['NO QUASICRYSTALS', -.6, 4.2, 4.4, .95, '#f6f0e0', '#b02020']] });
+    ['1986', 2.6, 2.4, 1.9, .8, '#f6f0e0', '#2f4a5e']] });
+frameArt(8, -2.9, 3.1, 2.6, 1.7, '#2e4038', false);
 curtain(8, '#6a2a38');
 lectern(8, 2.1, -1.6); footlights(8); valance(8, '#6a2a38');
 paperStack(8, 4.5, 0, -2.2, 5);
-// S10 journal rejection stamp
+// S10 journal office: the letter is handed back (acting, no plaque)
 room(9, { wall: '#d5d8dc', sign: 'JOURNAL OFFICE', shelfR: true, ground: 'boards', floor: '#a8825c', tile: 3.2,
   wallTex: 'brick', wains: '#4a4e57', rug: '#3a4a5e', tables: [[0, -1.35, 4.4]],
-  signs: [['NOT OF INTEREST', 0, 3.45, 4.8, 1.15, '#f6f0e0', '#b02020'], ['REJECTED', -2.0, 4.6, 2.2, .7]] ,
+  signs: [['MANUSCRIPTS', -2.0, 4.6, 2.8, .7, '#2f4a5e', '#f0e6cc']] ,
   boxes: [[[1.1, .45, .8], -1.5, 1.15, -.6, '#4a4e57'], [[.8, .6, .6], 1.6, 1.15, -.7, '#e8e2d2'], [[.5, .8, .5], 2.5, 1.15, -.6, '#a8402f', 'cyl']] });
 for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++)                   // journal pigeonholes
   B(9, [.66, .52, .4], 3.95 + c * .72, 1.35 + r * .58, -2.72, ['#8a623f', '#a87c52', '#6b4a32'][(r + c) % 3], null, 'cabinet');
 B(9, [.95, .32, .75], .15, 1.15, -1.62, '#3a3f48'); B(9, [.7, .5, .06], .15, 1.42, -1.82, '#f6f0e0');  // typewriter + sheet
-paperStack(9, -2.9, 0, -2.1, 5);
+paperStack(9, -2.9, 0, -2.1, 5); frameArt(9, -.4, 3.2, 3.2, 1.8, '#d8e2dc', true); // dot chart on journal wall
 // S11 allies, reprints, press
 room(10, { wall: '#e0d8c4', sign: 'REPRINTS', jars: true, floor: '#d0c4a4', tile: 2.2, wains: '#5a6a4a',
   rug: '#4a6a4a', tables: [[0, -1.2, 5.2]],
-  signs: [['FOUND!', 0, 3.6, 4.2, 1.2, '#f6f0e0', '#1e6a3a'], ['THE PRESS', 2.2, 4.7, 2.4, .7, '#22303c', '#f0e6cc']],
+  signs: [['THE PRESS', 2.2, 4.7, 2.4, .7, '#22303c', '#f0e6cc']],
   boxes: [[[1.0, .3, .75], -1.2, 1.15, -.4, '#f2ead8'], [[1.0, .3, .75], .9, 1.15, -.5, '#e8e2d2', null, null, 14]] });
+frameArt(10, -.6, 3.3, 3.6, 2.0, '#22303c', true); // v5: pattern chart over the reprint table
 press(10, 5.15, -1.95); paperStack(10, -2.1, 1.15, -1.35, 4); paperStack(10, 2.3, 1.15, -1.3, 3);
 B(10, [.9, .9, 1.2], -5.7, 0, -2.15, '#e8e2d2', 'cyl'); B(10, [.7, .7, 1.0], -5.6, .9, -2.1, '#f2ead8', 'cyl');  // paper rolls
 // S12 phones round the world
-room(11, { wall: '#d8e2dc', sign: 'WE FOUND IT TOO', winX: 5.4, floor: '#bccac2', tile: 2, wains: '#3a5a6a',
+room(11, { wall: '#d8e2dc', sign: 'TELEPHONES', winX: 5.4, floor: '#bccac2', tile: 2, wains: '#3a5a6a',
   rug: '#2f4a5e', glass: '#9fc4e0', curtain: '#3a5a7a', tables: [[-3.4, -.8, 2.6], [3.4, -.8, 2.6]],
-  signs: [['☎ ☎ ☎', 0, 3.7, 3.8, 1.0, '#22303c', '#bfe8ff'], ['EVERYWHERE', 0, 2.55, 3.8, .85]] });
+  signs: [['☎ ☎ ☎', 0, 3.7, 3.8, 1.0, '#22303c', '#bfe8ff']] });
 for (const dx of [-4.7, 4.7]) { B(11, [.62, 1.0, .3], dx, 1.95, -2.8, '#2c2c34');   // wall phones
   B(11, [.4, .4, .12], dx, 2.45, -2.62, '#d9a832', 'cyl'); B(11, [.16, .55, .16], dx - .42, 2.2, -2.72, '#2c2c34', 'cyl'); }
 signs.push({ text: 'WORLD', x: C(11) - 3.1, y: 4.45, z: -2.8, w: 2.6, h: .75, bg: '#2a3a5e', fg: '#bfe8ff' });
@@ -509,7 +515,7 @@ act('dan7', [{ clip: 'sit', t0: 0, params: { seat: .55 } },
   { clip: 'react', t0: 29.22, params: { kind: 'slump', deg: 10, hold: 26, back: 9 } }],
   [F(26.4, 'open', 'worried', 'tight'), F(29.22, 'sad', 'worried', 'frown')], [lookAt(6, 0, 2.7, -1.1, 26.4)]);
 
-// S8 30.3-34.4 Pauling: no quasicrystals, only scientists…
+// S8 30.3-34.4 Pauling lecture denial (acting)
 add('paul8', 'tycoon', 7, 0, -1.1, 0); add('dan8', 'engineer', 7, -1.9, 3.1, 24);
 audience(7, 30.3, true);
 act('paul8', [{ clip: 'point', t0: 30.62, params: { side: 'R', dir: [.3, .35, .85] }, hold: 1.1, out: 5 },
@@ -538,7 +544,7 @@ act('dan9', [{ clip: 'sit', t0: 0, params: { seat: .55 } },
   [F(34.4, 'sad', 'worried', 'tight'), F(37.59, 'half', 'worried', 'frown'), F(38.67, 'sad', 'worried', 'frown')],
   [lookAt(8, 4.5, 3.6, -2.7, 34.4), lookAt(8, -.8, 2.7, -1.1, 37.3)]);
 
-// S10 39.3-42.1 journal: NOT OF INTEREST
+// S10 39.3-42.1 journal: letter handed back
 add('ed10', 'blind2_ines', 9, 1.35, -.1, -20); add('dan10', 'engineer', 9, -1.6, .8, 20);
 act('ed10', [{ clip: 'point', t0: 39.73, params: { side: 'L', dir: [-.6, .1, .6] }, hold: .5, out: 5 },
   { clip: 'knock', t0: 40.28, params: { side: 'R', to: [-.2, .35, .75], rise: 5, back: 4 } },
@@ -549,9 +555,9 @@ act('ed10', [{ clip: 'point', t0: 39.73, params: { side: 'L', dir: [-.6, .1, .6]
 act('dan10', [{ clip: 'react', t0: 40.4, params: { kind: 'jolt', deg: 10, hold: 16, back: 8 } },
   { clip: 'react', t0: 41.26, params: { kind: 'slump', deg: 13, hold: 26, back: 10 } }],
   [F(39.3, 'open', 'up', 'smile'), F(40.4, 'wide', 'up', 'o'), F(41.26, 'sad', 'worried', 'frown')],
-  [lookAt(9, 1.35, 2.4, -.1, 39.3), lookAt(9, 0, 3.9, -2.7, 41.3)]);
+  [lookAt(9, 1.35, 2.4, -.1, 39.3), lookAt(9, -.4, 4.0, -2.7, 41.3)]);
 
-// S11 42.1-45.3 allies' hands, reprints, press FOUND!
+// S11 42.1-45.3 allies' hands, reprints, press
 add('dan11', 'engineer', 10, -1.6, .9, 18); add('ally11a', 'walter', 10, 1.2, .3, -18);
 add('ally11b', 'inspector', 10, 2.5, .7, -30); add('ally11c', 'br_w4', 10, -3.1, .5, 28);
 act('dan11', [{ clip: 'point', t0: 42.91, params: { side: 'R', dir: [.6, .2, .7] }, hold: 1.0, out: 5 },
@@ -560,14 +566,14 @@ act('dan11', [{ clip: 'point', t0: 42.91, params: { side: 'R', dir: [.6, .2, .7]
   { clip: 'raise_prop', t0: 44.5, params: { side: 'R', to: 'up', prop: 'paper11' }, hold: 1.0, out: 7 },
   { clip: 'hop_bounce', t0: 44.69, params: { height: .3, count: 2 } }],
   [F(42.1, 'stare', 'knit', 'tight'), F(43.41, 'wide', 'up', 'smile'), F(44.69, 'wide', 'up', 'crescent'), F(45.15, 'open', 'up', 'smile')],
-  [lookAt(10, 1.2, 2.4, .3, 42.1), lookAt(10, 0, 4.2, -2.7, 44.7)]);
+  [lookAt(10, 1.2, 2.4, .3, 42.1), lookAt(10, -.6, 4.2, -2.7, 44.7)]);
 for (const [id, t] of [['ally11a', 43.15], ['ally11b', 43.41], ['ally11c', 42.91]])
   act(id, [{ clip: 'raise_prop', t0: t, params: { side: 'R', to: 'chest', prop: 'paper_' + id }, hold: 1.4, out: 7 },
     { clip: 'wave', t0: 44.75, params: { side: 'L', hold: 12 } }],
     [F(42.1, 'open', 'up', 'flat'), F(t, 'wide', 'up', 'smile'), F(44.69, 'wide', 'up', 'crescent'), F(45.15, 'open', 'up', 'smile')],
     [lookAt(10, -1.6, 2.3, .9, 42.1)]);
 
-// S12 45.3-49.5 phones: we found it too, everywhere
+// S12 45.3-49.5 phones round the world
 add('dan12', 'engineer', 11, 0, 1.0, 0);
 [['ph12a', 'mara', -2.8, .3, 30], ['ph12b', 'townsperson', 2.8, .3, -30],
  ['ph12c', 'blind4_rosa', -2.1, -.7, 20], ['ph12d', 'postman', 2.1, -.7, -20]].forEach(([id, spec, dx, z, ry], n) => {
@@ -636,7 +642,7 @@ act('cook14', [{ clip: 'point', t0: 52.37, params: { side: 'R', dir: [-.8, -.3, 
    F(53.66, 'open', 'up', 'smile', false)],
   [{ ...lookAt(...PAN, 52.3), gaze: 'hold' }]);
 
-// S15 55.9-61.07 loop office: he was right, the book was WRONG
+// S15 55.9-61.07 loop office: he was right (evidence board, acting)
 add('mgr15', 'boss', 14, 1.5, .2, -24); add('dan15', 'engineer', 14, -1.5, .7, 22); add('col15', 'blind2_ines', 14, -2.9, -.4, 14);
 act('dan15', [{ clip: 'react', t0: 57.31, params: { kind: 'slump', deg: 10, hold: 26, back: 9 } },
   { clip: 'react', t0: 58.37, params: { kind: 'jolt', deg: 8, hold: 20, back: 8 } }, // listener: mgr15 owns مستحيلة
@@ -664,10 +670,10 @@ const props = [
   { id: 'book1', kind: 'book', owner: 'mgr1', in: 'hand:R', open: 0, color: '#a8402f', w: .42, h: .58, rot: [0, 0, -12] },
   { id: 'book5', kind: 'book', owner: 'mgr5', in: 'hand:R', open: 1, color: '#a8402f', w: .42, h: .58, rot: [25, 0, 0] },
   { id: 'book6', kind: 'book', owner: 'dan6', in: 'hand:L', open: 0, color: '#a8402f', w: .4, h: .55 },
-  { id: 'letter10', kind: 'letter', owner: 'ed10', in: 'hand:R', paper: '#f6f0e0', stamp: '#b02020', seal: '#8a2a2a' }, // handed to dan10 at 40.93 (مش مهم)
-  { id: 'paper11', kind: 'newspaper', owner: 'dan11', in: 'hand:R', title: 'SCIENCE', headline: 'FOUND!' },
+  { id: 'letter10', kind: 'letter', owner: 'ed10', in: 'hand:R', paper: '#f6f0e0', stamp: '#f6f0e0', seal: '#f6f0e0' }, // v5: plain envelope, no stamp/seal marks; handed to dan10 at 40.93
+  { id: 'paper11', kind: 'newspaper', owner: 'dan11', in: 'hand:R', title: 'SCIENCE', headline: 'AL–Mn' },
   ...['ally11a', 'ally11b', 'ally11c'].map(id => ({ id: 'paper_' + id, kind: 'letter', owner: id, in: 'hand:R',
-    paper: '#f6f0e0', stamp: '#1e6a3a', seal: '#8a6a1e' })), // in hand from scene start; raise_prop lifts it (no pop)
+    paper: '#f6f0e0', stamp: '#f6f0e0', seal: '#f6f0e0' })), // plain envelopes in hand from scene start
   { id: 'medal7', kind: 'ball', owner: 'paul7', in: 'hidden', r: .14, colors: ['#d9a832'],
     keys: [{ t: 28.92, owner: 'paul7', in: 'hand:R' }] }, // gold disc in fist on وخد نوبل
   { id: 'medal13', kind: 'ball', owner: 'dan13', in: 'hidden', r: .15, colors: ['#d9a832'],
@@ -688,7 +694,7 @@ const props = [
 // the horizon seesaw Araby felt). Moving shots glide, LAND (stop key at 62%),
 // then micro-drift; static rows park while the acting carries the frame.
 // Owner ~half frame height on singles (dist ~10-11.5, fov 26-29); wide pull
-// rows are the sign-hero shots (stamp sign whole in frame) before cutting close.
+// rows are the wide shots (room + evidence whole in frame) before cutting close.
 // Lecture Dan is framed dead-centre frontal so audience neighbours overlap only
 // his edges, never his face; Pauling singles are close enough that the narrow
 // 9:16 frame excludes foreground audience heads entirely.
@@ -704,18 +710,18 @@ const SHOTS = [
   [1, 9.05, 10.39, 'static', [1.9, 2.5, 10.6], [1.15, 1.85, 0.1], [1.9, 2.5, 10.6], [1.15, 1.85, 0.1], 26, 0], // park on مستحيلة + silence
   [2, 10.39, 11.63, 'pull', [-2.4, 2.6, 11.6], [-1.1, 2.2, -1], [-2.2, 2.6, 12.6], [-1.1, 2.2, -1], 30, 0], // dan+10-dot board whole
   [2, 11.63, 13.01, 'push', [-1.4, 2.5, 10.9], [-2.2, 1.85, 0.6], [-1.5, 2.45, 10.2], [-2.2, 1.85, 0.6], 27, 0], // ordered atoms close
-  [2, 13.01, 14.36, 'whip', [0.2, 2.55, 14.4], [-1.9, 1.9, 0.6], [0.2, 2.55, 14.4], [0.1, 2.0, 0.2], 32, 0, { whipAt: 13.53 }], // dan -> colleague+IMPOSSIBLE on مستحيل
+  [2, 13.01, 14.36, 'whip', [0.2, 2.55, 14.4], [-1.9, 1.9, 0.6], [0.2, 2.55, 14.4], [0.1, 2.0, 0.2], 32, 0, { whipAt: 13.53 }], // dan -> colleague on مستحيل
   [3, 14.36, 15.68, 'pull', [0, 2.9, 13.6], [0, 2.7, -1], [-0.2, 2.85, 14.4], [0, 2.7, -1], 32, 0], // dome + star signs whole
   [3, 15.68, 16.87, 'orbit', [-1.6, 2.5, 10.8], [-0.6, 1.85, 0.9], [0.4, 2.45, 11], [-0.6, 1.85, 0.9], 27, 0], // arabesque arc
   [3, 16.87, 18.61, 'static', [-0.4, 2.55, 12], [-0.6, 1.9, 0.8], [-0.4, 2.55, 12], [-0.6, 1.9, 0.8], 29, 0], // never repeats, held
   [4, 18.61, 20.01, 'push', [2.4, 2.55, 10.9], [1.45, 1.9, 0.1], [2.3, 2.5, 10.2], [1.45, 1.9, 0.1], 27, 0], // professor close
-  [4, 20.01, 22.1, 'pull', [-0.3, 2.6, 12.4], [0, 2.2, -0.3], [0, 2.65, 13.6], [0, 2.2, -0.3], 31, 0], // NOT IN THE BOOK whole
+  [4, 20.01, 22.1, 'pull', [-0.3, 2.6, 12.4], [0, 2.2, -0.3], [0, 2.65, 13.6], [0, 2.2, -0.3], 31, 0], // office wide, chart whole
   [5, 22.1, 23.97, 'track', [-1.4, 2.55, 12.6], [-1.8, 1.9, 0.65], [-4.0, 2.5, 12.6], [-4.35, 1.85, 0.15], 31, 0], // follow slump walk
   [5, 23.97, 24.82, 'orbit', [3.9, 2.5, 10.7], [4.6, 1.9, -0.3], [5.2, 2.45, 10.9], [4.6, 1.9, -0.3], 27, 0], // colleague smug arc
   [5, 24.82, 26.51, 'pull', [-3.6, 2.65, 12.8], [-4.2, 2.2, -0.6], [-3.4, 2.7, 14.6], [-4.2, 2.2, -0.6], 32, 0], // fired: dan+EXIT whole
   [6, 26.51, 28.92, 'track', [-1.6, 2.7, 12.2], [-1.4, 2.2, -0.8], [0.3, 2.65, 12.2], [0, 2.2, -1], 30, 0], // Pauling entrance, NOBEL x2 whole
   [6, 28.92, 30.39, 'static', [-1.2, 2.7, 12.6], [-1.05, 1.95, 0.8], [-1.2, 2.7, 12.6], [-1.05, 1.95, 0.8], 30, 0], // dan seated frontal, face clear
-  [7, 30.39, 31.18, 'pull', [1.6, 2.8, 14.0], [0.2, 2.6, -1], [1.8, 2.85, 15.0], [0.2, 2.6, -1], 32, 0], // NO QUASICRYSTALS whole, hat clear of text
+  [7, 30.39, 31.18, 'pull', [1.6, 2.8, 14.0], [0.2, 2.6, -1], [1.8, 2.85, 15.0], [0.2, 2.6, -1], 32, 0], // lecture wide, hat clear of sign
   [7, 31.18, 33.34, 'push', [-1.1, 2.6, 10.4], [0, 1.9, -1], [-1.0, 2.55, 9.7], [0, 1.9, -1], 27, 0], // Pauling denial close, no fg heads
   [7, 33.34, 34.51, 'static', [-1.2, 2.75, 12.6], [-1.05, 1.95, 0.8], [-1.2, 2.75, 12.6], [-1.05, 1.95, 0.8], 30, 0], // park on insult reaction
   [8, 34.51, 35.86, 'orbit', [-1.8, 2.6, 10.8], [-0.8, 1.8, -1], [0.2, 2.55, 11], [-0.8, 1.8, -1], 28, 0], // repeats lecture arc
@@ -723,9 +729,9 @@ const SHOTS = [
   [8, 37.26, 38.33, 'static', [-1.3, 2.75, 12.6], [-1.3, 1.95, 0.8], [-1.3, 2.75, 12.6], [-1.3, 1.95, 0.8], 30, 0], // سنتين frontal park
   [8, 38.33, 39.44, 'push', [-1.4, 2.7, 13.6], [-2.0, 2.0, 0.2], [-1.5, 2.65, 12.6], [-2.0, 2.0, 0.2], 31, 0], // nobody believes, both in frame
   [9, 39.44, 40.28, 'orbit', [0.7, 2.55, 10.8], [1.4, 1.9, -0.1], [2.0, 2.5, 11], [1.4, 1.9, -0.1], 27, 0], // editor arc
-  [9, 40.28, 42.18, 'pull', [-0.5, 2.65, 13.8], [-0.2, 2.4, -0.6], [-0.3, 2.7, 15.0], [-0.2, 2.4, -0.6], 32, 0], // NOT OF INTEREST whole
+  [9, 40.28, 42.18, 'pull', [-0.5, 2.65, 13.8], [-0.2, 2.4, -0.6], [-0.3, 2.7, 15.0], [-0.2, 2.4, -0.6], 32, 0], // journal wide, letter handover whole
   [10, 42.18, 43.41, 'track', [-1.6, 2.65, 13.4], [-1.6, 2.0, 0.6], [0.2, 2.6, 13.6], [0.2, 2.0, 0.5], 32, 0], // pan dan -> allies' hands
-  [10, 43.41, 44.69, 'pull', [-0.8, 2.65, 13.2], [-0.3, 2.4, -0.5], [-0.6, 2.7, 14.6], [-0.3, 2.4, -0.5], 32, 0], // FOUND! whole
+  [10, 43.41, 44.69, 'pull', [-0.8, 2.65, 13.2], [-0.3, 2.4, -0.5], [-0.6, 2.7, 14.6], [-0.3, 2.4, -0.5], 32, 0], // press wide, chart whole
   [10, 44.69, 45.4, 'static', [-1.2, 2.6, 11.4], [-1.6, 1.85, 0.9], [-1.2, 2.6, 11.4], [-1.6, 1.85, 0.9], 28, 0], // park for hop (law 9)
   [11, 45.4, 47.03, 'track', [-1.1, 2.65, 13.2], [-1.1, 2.0, 0.2], [1.1, 2.65, 13.2], [1.1, 2.0, 0.2], 31, 0], // pan phones L -> R, dan centre
   [11, 47.03, 47.86, 'orbit', [-0.7, 2.55, 11], [0, 1.9, 1], [0.7, 2.5, 11.2], [0, 1.9, 1], 28, 0], // dan arc
@@ -736,7 +742,7 @@ const SHOTS = [
   [13, 53.4, 54.4, 'orbit', [0.2, 2.55, 11.6], [0.5, 1.9, -0.1], [1.1, 2.5, 11.9], [0.55, 1.9, -0.1], 29, 0], // cook jolt arc (was out of frame)
   [13, 54.4, 56.0, 'push', [0.0, 2.45, 8.4], [0.1, 1.8, 0.3], [0.0, 2.4, 7.6], [0.1, 1.8, 0.3], 27, 0], // dan+pan star held
   [14, 56.0, 58.37, 'orbit', [2.2, 2.65, 13], [0, 2.0, 0.4], [0, 2.6, 13.2], [0, 2.0, 0.4], 31, -1], // loop office two-shot arc
-  [14, 58.37, 61.07, 'pull', [-0.6, 2.6, 12.6], [-0.2, 2.0, 0.4], [0.1, 2.65, 13.4], [0, 2.35, -0.5], 30, 0, { landAt: 60.81, fov1: 32 }], // dan close -> WRONG whole, land on غلط, hold
+  [14, 58.37, 61.07, 'pull', [-0.6, 2.6, 12.6], [-0.2, 2.0, 0.4], [0.1, 2.65, 13.4], [0, 2.35, -0.5], 30, 0, { landAt: 60.81, fov1: 32 }], // dan close -> evidence board whole, land on غلط, hold
 ];
 const L3 = (a, b, s) => a.map((v, j) => v + (b[j] - v) * s);
 const shots = SHOTS.map(([i, t0, t1, move, c0, g0, c1, g1, fov, roll, opt = {}]) => {
