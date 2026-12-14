@@ -712,7 +712,9 @@ const shots = SHOTS.map(([i, t0, t1, move, c0, g0, c1, g1, fov, roll, opt = {}])
   const f1 = opt.fov1 ?? fov, K = (t, c, g, f, stop) =>
     ({ ...k(t, P(i, ...c), P(i, ...g), f, roll), ...(stop ? { stop: true } : {}) });
   let keys;
-  if (move === 'static') keys = [K(t0, c0, g0, fov), K(t1, c0, g0, fov)];
+  if (move === 'static') { // v3 freeze fix: parked framing + constant creep push-in (never a dead hold)
+    const ce = L3(c0, g0, .07); ce[0] += .22; ce[1] -= .04;
+    keys = [K(t0, c0, g0, fov), K((t0 + t1) / 2, L3(c0, ce, .5), g0, fov), K(t1, ce, g0, fov)]; }
   else if (move === 'whip') keys = [K(t0, c0, g0, fov), K(opt.whipAt - .2, c0, g0, fov),
     K(opt.whipAt, c1, g1, fov, true), K(t1, c1, g1, fov)];
   else if (move === 'track') keys = [K(t0, c0, g0, fov), K((t0 + t1) / 2, L3(c0, c1, .5), L3(g0, g1, .5), fov),
