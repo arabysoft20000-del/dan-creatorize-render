@@ -124,14 +124,14 @@ function officeDress(i) { bankerLamp(i, 1.95, 1.15, -1.72); paperStack(i, -.15, 
 for (const [i, stamp] of [[0, null], [14, 'WRONG']]) room(i, { wall: '#e3d3ae', sign: 'LAB DIRECTOR', shelfR: true, ground: 'boards', floor: '#b08a5e', tile: 3.2,
   wains: '#4a5a48', rug: '#8a3a34', glass: '#b8c8c0', tables: [[0, -1.35, 4.2]], stools: [[-2.6, .6]],
   signs: [...(stamp ? [[stamp, 0, 3.35, 3.8, 1.15, '#f6f0e0', '#b02020']] : [['READ IT', 0, 3.6, 3.6, .9]]),
-    ['MATERIALS LAB', -2.2, 4.35, 2.8, .65, '#2f4a5e', '#f0e6cc']],
+    ['MATERIALS LAB', -1.7, 4.35, 2.4, .6, '#2f4a5e', '#f0e6cc']],
   boxes: [[[1.2, .5, .9], -1.4, 1.15, -.6, '#a8402f'], [[.9, .35, .7], 1.5, 1.15, -.7, '#2f5a7a'],
     [[.5, 1.5, .5], 3.4, 0, -2.2, '#7a8a7a', 'cyl'], [[1.4, 1.0, 1.1], -3.6, 0, .4, '#c8a870', null, 'planks']] });
 officeDress(0); officeDress(14);
 // S2 corridor -> lab bench, microscope
 room(1, { wall: '#cfd8c8', sign: 'LAB · 1982', jars: true, floor: '#c2cec0', tile: 1.8, wains: '#3e5a54',
   glass: '#a8c8d8', counters: [[1.8, -1.6, 6.5]], stools: [[1.8, -.2]],
-  signs: [['AL–Mn', -2.3, 3.9, 2.4, .75, '#22303c', '#ffe9a0'], ['SAMPLE 7', 2.5, 3.9, 2.4, .75]],
+  signs: [['AL–Mn', -2.3, 3.9, 2.4, .75, '#22303c', '#ffe9a0'], ['SAMPLE 7', 2.0, 3.9, 2.2, .7]],
   boxes: [[[.8, .8, .8], -3.4, 1.25, -1.7, '#9ab8c8'], [[.6, 1.1, .6], 4.4, 1.25, -1.7, '#c89858', 'cyl'],
     [[2.2, 1.6, .2], -3.4, 2.6, -2.85, '#2e4038']] });
 microscope(1, .95, -1.0); // v4: beside Dan's face, on counter edge
@@ -140,7 +140,7 @@ gasBottles(1, -5.35, -2.35); beakers(1, 3.35, 1.25, -1.95);
 B(1, [7.5, .16, .16], 1.4, 6.55, -2.82, '#8fa9bc'); B(1, [.34, .34, .2], 4.9, 6.42, -2.8, '#c84a3a', 'cyl');  // wall pipe + valve
 // S3 lab close: 10-dot board vs the book
 room(2, { wall: '#d8dcc4', sign: 'DIFFRACTION', jars: true, floor: '#b8c2ae', tile: 1.8, wains: '#3e5a54', counters: [[0, -1.7, 7]],
-  signs: [['IMPOSSIBLE', 2.4, 3.2, 3.4, .9, '#f6f0e0', '#b02020'], ['5-FOLD?', -2.5, 4.5, 2.2, .75, '#22303c', '#ffe9a0']] });
+  signs: [['IMPOSSIBLE', 1.6, 3.2, 2.8, .85, '#f6f0e0', '#b02020'], ['5-FOLD?', -2.5, 4.5, 2.2, .75, '#22303c', '#ffe9a0']] });
 dots(2, -.6, 2.7); microscope(2, 2.6, -1.6);
 beakers(2, -3.5, 1.25, -1.95); B(2, [7, .05, .55], 0, 0, -.55, '#c8a03a', null, 'stripes');   // hazard line
 for (let n = 0; n < 5; n++) B(2, [.5, .07, .07], 1.35 - n * .42, 1.95 + n * .3, -2.5, '#2b2026');  // stepped cable to the screen
@@ -196,7 +196,7 @@ paperStack(8, 4.5, 0, -2.2, 5);
 // S10 journal rejection stamp
 room(9, { wall: '#d5d8dc', sign: 'JOURNAL OFFICE', shelfR: true, ground: 'boards', floor: '#a8825c', tile: 3.2,
   wallTex: 'brick', wains: '#4a4e57', rug: '#3a4a5e', tables: [[0, -1.35, 4.4]],
-  signs: [['NOT OF INTEREST', 0, 3.45, 4.8, 1.15, '#f6f0e0', '#b02020'], ['REJECTED', -2.6, 4.6, 2.6, .75]] ,
+  signs: [['NOT OF INTEREST', 0, 3.45, 4.8, 1.15, '#f6f0e0', '#b02020'], ['REJECTED', -2.0, 4.6, 2.2, .7]] ,
   boxes: [[[1.1, .45, .8], -1.5, 1.15, -.6, '#4a4e57'], [[.8, .6, .6], 1.6, 1.15, -.7, '#e8e2d2'], [[.5, .8, .5], 2.5, 1.15, -.6, '#a8402f', 'cyl']] });
 for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++)                   // journal pigeonholes
   B(9, [.66, .52, .4], 3.95 + c * .72, 1.35 + r * .58, -2.72, ['#8a623f', '#a87c52', '#6b4a32'][(r + c) % 3], null, 'cabinet');
@@ -205,7 +205,7 @@ paperStack(9, -2.9, 0, -2.1, 5);
 // S11 allies, reprints, press
 room(10, { wall: '#e0d8c4', sign: 'REPRINTS', jars: true, floor: '#d0c4a4', tile: 2.2, wains: '#5a6a4a',
   rug: '#4a6a4a', tables: [[0, -1.2, 5.2]],
-  signs: [['FOUND!', 0, 3.6, 4.2, 1.2, '#f6f0e0', '#1e6a3a'], ['THE PRESS', 2.7, 4.7, 2.6, .75, '#22303c', '#f0e6cc']],
+  signs: [['FOUND!', 0, 3.6, 4.2, 1.2, '#f6f0e0', '#1e6a3a'], ['THE PRESS', 2.2, 4.7, 2.4, .7, '#22303c', '#f0e6cc']],
   boxes: [[[1.0, .3, .75], -1.2, 1.15, -.4, '#f2ead8'], [[1.0, .3, .75], .9, 1.15, -.5, '#e8e2d2', null, null, 14]] });
 press(10, 5.15, -1.95); paperStack(10, -2.1, 1.15, -1.35, 4); paperStack(10, 2.3, 1.15, -1.3, 3);
 B(10, [.9, .9, 1.2], -5.7, 0, -2.15, '#e8e2d2', 'cyl'); B(10, [.7, .7, 1.0], -5.6, .9, -2.1, '#f2ead8', 'cyl');  // paper rolls
@@ -495,15 +495,16 @@ for (const id of ['col6a', 'col6b'])
     [lookAt(5, 1.2, 4.2, -2.7, 22.0), lookAt(5, -3, 2.0, .5, 24.8)]);
 
 // S7 26.4-30.3 Pauling arrives, Nobel x2
-add('paul7', 'tycoon', 6, 0, -1.1, 0); add('dan7', 'engineer', 6, -1.9, 3.1, 24); // v4 A4 aisle seat, neighbours behind
+add('paul7', 'tycoon', 6, -2.2, -.6, 0); add('dan7', 'engineer', 6, -1.9, 3.1, 24); // v4 A4 aisle seat, neighbours behind
 audience(6, 26.4, null);
 act('paul7', [{ clip: 'point', t0: 26.81, params: { side: 'R', dir: [.3, .3, .85] }, hold: .6, out: 5 },
   { clip: 'talk_hands', t0: 27.35, params: { dur: .9, side: 'R', seed: 7 } },
   { clip: 'raise_prop', t0: 28.92, params: { side: 'R', to: 'up', prop: 'medal7' }, hold: 1.2, out: 7 },
+  { clip: 'raise_prop', t0: 29.3, params: { side: 'R', to: 'up', prop: 'medal7' }, hold: 1.2, out: 7 },
   { clip: 'wave', t0: 29.68, params: { side: 'L', hold: 12 } }],
   [F(26.4, 'smug', 'on', 'smirk'), F(27.72, 'open', 'up', 'smile'), F(28.92, 'wide', 'up', 'smile'), F(29.68, 'wide', 'up', 'crescent'), F(30.15, 'open', 'up', 'smile')],
   [lookAt(6, 0, 2.6, 8, 26.4)],
-  [{ t0: 26.5, path: [[C(6) - 2.2, -.6]], speed: 1.6, face: 6 }]);
+  [{ t0: 26.51, path: [[C(6) - 2.2, -.6], [C(6), -1.1]], speed: 1.7, face: 6 }]);
 act('dan7', [{ clip: 'sit', t0: 0, params: { seat: .55 } },
   { clip: 'react', t0: 29.22, params: { kind: 'slump', deg: 10, hold: 26, back: 9 } }],
   [F(26.4, 'open', 'worried', 'tight'), F(29.22, 'sad', 'worried', 'frown')], [lookAt(6, 0, 2.7, -1.1, 26.4)]);
@@ -556,6 +557,7 @@ add('ally11b', 'inspector', 10, 2.5, .7, -30); add('ally11c', 'br_w4', 10, -3.1,
 act('dan11', [{ clip: 'point', t0: 42.91, params: { side: 'R', dir: [.6, .2, .7] }, hold: 1.0, out: 5 },
   { clip: 'talk_hands', t0: 42.42, params: { dur: .5, side: 'R', seed: 11 } },
   { clip: 'raise_prop', t0: 44.17, params: { side: 'R', to: 'up', prop: 'paper11' }, hold: 1.0, out: 7 },
+  { clip: 'raise_prop', t0: 44.5, params: { side: 'R', to: 'up', prop: 'paper11' }, hold: 1.0, out: 7 },
   { clip: 'hop_bounce', t0: 44.69, params: { height: .3, count: 2 } }],
   [F(42.1, 'stare', 'knit', 'tight'), F(43.41, 'wide', 'up', 'smile'), F(44.69, 'wide', 'up', 'crescent'), F(45.15, 'open', 'up', 'smile')],
   [lookAt(10, 1.2, 2.4, .3, 42.1), lookAt(10, 0, 4.2, -2.7, 44.7)]);
@@ -586,6 +588,7 @@ audience(12, 49.5, false, 51.1); // waves on خد نوبل, not before
 act('dan13', [{ clip: 'point', t0: 49.64, params: { side: 'L', dir: [-.4, .5, .6] }, hold: .5, out: 5 },
   { clip: 'react', t0: 50.13, params: { kind: 'slump', deg: 9, hold: 24, back: 9 } },
   { clip: 'raise_prop', t0: 51.1, params: { side: 'R', to: 'up', prop: 'medal13' }, hold: 1.1, out: 8 },
+  { clip: 'raise_prop', t0: 51.45, params: { side: 'R', to: 'up', prop: 'medal13' }, hold: 1.1, out: 8 },
   { clip: 'wave', t0: 51.79, params: { side: 'L', hold: 14 } }],
   [F(49.5, 'half', 'worried', 'smile'), F(50.58, 'wide', 'up', 'o'), F(51.1, 'wide', 'up', 'crescent'), F(52.0, 'open', 'up', 'smile')],
   [lookAt(12, 0, 4.6, -2.7, 49.5), lookAt(12, 0, 2.6, 8, 51.2)]);
@@ -696,18 +699,18 @@ const SHOTS = [
   [0, 1.8, 3.59, 'orbit', [-2.2, 2.5, 12.9], [-0.2, 1.9, 0.4], [-0.9, 2.45, 13.1], [-0.2, 1.9, 0.4], 29, 0], // dan recoil arc
   [0, 3.59, 5.87, 'whip', [2.3, 2.55, 11.5], [1.5, 1.9, 0.2], [2.3, 2.55, 11.5], [-0.8, 1.95, 0.5], 29, 1, { whipAt: 4.75 }], // mgr shame -> whip to dan on اطلع
   [1, 5.87, 6.96, 'track', [-1.6, 2.55, 11.4], [-0.4, 1.9, 0.55], [0.2, 2.5, 11.4], [1.15, 1.85, 0.1], 28, 0], // follow dan to bench
-  [1, 6.96, 8.16, 'push', [2.6, 2.5, 10.6], [1.05, 1.85, -0.3], [2.45, 2.45, 9.9], [1.05, 1.85, -0.3], 27, 0], // dan+microscope, scope clear of head
+  [1, 6.96, 8.16, 'push', [1.9, 2.5, 10.8], [1.05, 1.85, -0.3], [1.8, 2.45, 10.1], [1.05, 1.85, -0.3], 27, 0], // dan+microscope, scope clear of head
   [1, 8.16, 9.05, 'orbit', [0.4, 2.5, 10.7], [1.15, 1.9, 0.1], [1.8, 2.45, 10.9], [1.15, 1.9, 0.1], 26, 0], // recoil arc
   [1, 9.05, 10.39, 'static', [1.9, 2.5, 10.6], [1.15, 1.85, 0.1], [1.9, 2.5, 10.6], [1.15, 1.85, 0.1], 26, 0], // park on مستحيلة + silence
   [2, 10.39, 11.63, 'pull', [-2.4, 2.6, 11.6], [-1.1, 2.2, -1], [-2.2, 2.6, 12.6], [-1.1, 2.2, -1], 30, 0], // dan+10-dot board whole
   [2, 11.63, 13.01, 'push', [-1.4, 2.5, 10.9], [-2.2, 1.85, 0.6], [-1.5, 2.45, 10.2], [-2.2, 1.85, 0.6], 27, 0], // ordered atoms close
-  [2, 13.01, 14.36, 'whip', [0.2, 2.55, 13.2], [-1.9, 1.9, 0.6], [0.2, 2.55, 13.2], [0.4, 2.0, 0.2], 31, 0, { whipAt: 13.53 }], // dan -> colleague+IMPOSSIBLE on مستحيل
+  [2, 13.01, 14.36, 'whip', [0.2, 2.55, 14.4], [-1.9, 1.9, 0.6], [0.2, 2.55, 14.4], [0.1, 2.0, 0.2], 32, 0, { whipAt: 13.53 }], // dan -> colleague+IMPOSSIBLE on مستحيل
   [3, 14.36, 15.68, 'pull', [0, 2.9, 13.6], [0, 2.7, -1], [-0.2, 2.85, 14.4], [0, 2.7, -1], 32, 0], // dome + star signs whole
   [3, 15.68, 16.87, 'orbit', [-1.6, 2.5, 10.8], [-0.6, 1.85, 0.9], [0.4, 2.45, 11], [-0.6, 1.85, 0.9], 27, 0], // arabesque arc
   [3, 16.87, 18.61, 'static', [-0.4, 2.55, 12], [-0.6, 1.9, 0.8], [-0.4, 2.55, 12], [-0.6, 1.9, 0.8], 29, 0], // never repeats, held
   [4, 18.61, 20.01, 'push', [2.4, 2.55, 10.9], [1.45, 1.9, 0.1], [2.3, 2.5, 10.2], [1.45, 1.9, 0.1], 27, 0], // professor close
   [4, 20.01, 22.1, 'pull', [-0.3, 2.6, 12.4], [0, 2.2, -0.3], [0, 2.65, 13.6], [0, 2.2, -0.3], 31, 0], // NOT IN THE BOOK whole
-  [5, 22.1, 23.97, 'track', [-1.2, 2.55, 11.8], [-1.7, 1.9, 0.65], [-3.8, 2.5, 11.8], [-4.3, 1.85, 0.15], 29, 0], // follow slump walk
+  [5, 22.1, 23.97, 'track', [-1.4, 2.55, 12.6], [-1.8, 1.9, 0.65], [-4.0, 2.5, 12.6], [-4.35, 1.85, 0.15], 31, 0], // follow slump walk
   [5, 23.97, 24.82, 'orbit', [3.9, 2.5, 10.7], [4.6, 1.9, -0.3], [5.2, 2.45, 10.9], [4.6, 1.9, -0.3], 27, 0], // colleague smug arc
   [5, 24.82, 26.51, 'pull', [-3.6, 2.65, 12.8], [-4.2, 2.2, -0.6], [-3.4, 2.7, 14.6], [-4.2, 2.2, -0.6], 32, 0], // fired: dan+EXIT whole
   [6, 26.51, 28.92, 'track', [-1.6, 2.7, 12.2], [-1.4, 2.2, -0.8], [0.3, 2.65, 12.2], [0, 2.2, -1], 30, 0], // Pauling entrance, NOBEL x2 whole
@@ -731,9 +734,9 @@ const SHOTS = [
   [12, 51.1, 52.37, 'push', [-1.0, 2.6, 10.8], [0, 1.9, -0.6], [-0.9, 2.55, 10.1], [0, 1.9, -0.6], 27, 0], // Nobel close
   [13, 52.37, 53.4, 'track', [0.1, 2.6, 12.2], [0.3, 1.9, 0], [1.2, 2.55, 12.2], [1.25, 1.8, -0.7], 30, 0], // dan -> pan+star
   [13, 53.4, 54.4, 'orbit', [0.2, 2.55, 11.6], [0.5, 1.9, -0.1], [1.1, 2.5, 11.9], [0.55, 1.9, -0.1], 29, 0], // cook jolt arc (was out of frame)
-  [13, 54.4, 56.0, 'push', [0.0, 2.5, 9.6], [0.05, 1.85, 0.2], [0.0, 2.45, 8.8], [0.05, 1.85, 0.2], 28, 0], // dan+pan star held
+  [13, 54.4, 56.0, 'push', [0.0, 2.45, 8.4], [0.1, 1.8, 0.3], [0.0, 2.4, 7.6], [0.1, 1.8, 0.3], 27, 0], // dan+pan star held
   [14, 56.0, 58.37, 'orbit', [2.2, 2.65, 13], [0, 2.0, 0.4], [0, 2.6, 13.2], [0, 2.0, 0.4], 31, -1], // loop office two-shot arc
-  [14, 58.37, 61.07, 'pull', [-0.6, 2.6, 12.6], [-0.2, 2.0, 0.4], [0.1, 2.65, 14.2], [0, 2.35, -0.5], 30, 0, { landAt: 60.81, fov1: 32 }], // dan close -> WRONG whole, land on غلط, hold
+  [14, 58.37, 61.07, 'pull', [-0.6, 2.6, 12.6], [-0.2, 2.0, 0.4], [0.1, 2.65, 13.4], [0, 2.35, -0.5], 30, 0, { landAt: 60.81, fov1: 32 }], // dan close -> WRONG whole, land on غلط, hold
 ];
 const L3 = (a, b, s) => a.map((v, j) => v + (b[j] - v) * s);
 const shots = SHOTS.map(([i, t0, t1, move, c0, g0, c1, g1, fov, roll, opt = {}]) => {
