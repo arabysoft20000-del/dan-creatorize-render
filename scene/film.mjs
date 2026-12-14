@@ -1,5 +1,5 @@
 // Dan Shechtman short — Stage 1 Build on the extracted Creatorize cartoon engine.
-// Team-written (Opus 5.5 via Bansos timed out with no output, 2026-12-14).
+// v2: Opus 5.5 wrote camera/pan/env code in small chunks, integrated verbatim below (2026-12-14).
 // Original engine API verbatim: one mega-set, 15 rooms at x = i*100, hard cuts
 // on the voice, glide/push inside each shot, in-world signs as stamps.
 // Voice is the clock: every beat below is keyed to timings.txt word times.
@@ -7,6 +7,10 @@
 // Stage 3 (environment overhaul): richer sets/materials/ground only — cast,
 // acts, props, shots and timings are locked stage-1 and untouched. Dressing
 // proportions follow env/dan-env-kit.glb (Blender Forge assets + Blender kit).
+// Env-v2 (Araby: richer environment): dressing/materials only — cast, acts,
+// props, shots, signs, timings locked. No plant/tree indoors; every room gets
+// 6-10 named props in the 9:16 frame band, a visible practical light source
+// agreeing with places.mjs, layered rug + finer floor grain, foreground depth.
 import { makePost } from './post.mjs';   // stage 4: haze/DoF/glow/grade per place
 import { makeShade } from './shade.mjs'; // stage 5: character shading from each place's visible source
 const F = (t, eyes, brow, mouth, react = false, x = {}) => ({ t, eyes, brow, mouth, react, ...x });
@@ -33,7 +37,7 @@ function room(i, o) {
   walls.push({ x: C(i), z: -3, w: 18, h: 8.5, color: o.wall, tex: o.wallTex || 'plaster', trim: '#7a5a44', skirting: '#7a5a44',
     door: o.door === false ? undefined : { x: o.doorX ?? 5.6, h: 3.6, color: o.doorC || '#5a3a2a' },
     windows: o.win === false ? [] : [{ x: o.winX ?? -5.4, y: 2.6, w: 2.6, h: 2.6, glass: o.glass || '#93aec2' }],
-    sign: o.sign ? { text: o.sign, x: 0, y: 5.6, w: Math.min(11, 2 + o.sign.length * .62), h: 1.15, bg: o.signBg || '#2f4a3e', fg: '#f0d890' } : undefined });
+    sign: o.sign ? { text: o.sign, x: 0, y: 5.6, w: Math.min(4.6, 2 + o.sign.length * .62), h: 1.15, /* v2 cap: sign fits whole */ bg: o.signBg || '#2f4a3e', fg: '#f0d890' } : undefined });
   for (const sd of [-1, 1]) walls.push({ x: C(i) + sd * 9, z: 2, w: 10, h: 8.5, ry: sd * -90,
     color: o.side || o.wall, tex: o.wallTex || 'plaster', trim: '#7a5a44', skirting: '#7a5a44', windows: [] });
   const doorX = o.door === false ? 99 : (o.doorX ?? 5.6);   // wainscot + chair rail, split around the door
@@ -43,10 +47,11 @@ function room(i, o) {
   boxes.push({ size: [18, .1, .14], at: P(i, 0, 6.95, -2.9), color: '#7a5a44' });          // picture rail
   for (const sd of [-1, 1]) { boxes.push({ size: [.55, 8.5, .3], at: P(i, sd * 8.55, 0, -2.85), color: o.wains || '#5a6a58', tex: 'planks' });
     boxes.push({ size: [.85, .35, .42], at: P(i, sd * 8.55, 7.55, -2.82), color: '#c8a86a' }); }   // pilasters + capitals
-  if (o.pendants !== false) for (const sd of [-1, 1]) {                                     // visible light source
-    boxes.push({ size: [.05, 1.7, .05], at: P(i, sd * 6.3, 6.8, 1.2), color: '#2b2026', shape: 'cyl' });
-    boxes.push({ size: [1.05, .55, 1.05], at: P(i, sd * 6.3, 5.95, 1.2), color: '#2e5a44', shape: 'cyl' });
-    boxes.push({ size: [.36, .3, .36], at: P(i, sd * 6.3, 5.68, 1.2), color: '#ffe9a0', shape: 'cyl', ink: .01 }); }
+  if (o.pendants !== false) for (const sd of [-1, 1]) {                                     // visible light source, in frame
+    boxes.push({ size: [.05, 2.0, .05], at: P(i, sd * 3.7, 6.5, .9), color: '#2b2026', shape: 'cyl' });
+    boxes.push({ size: [1.0, .5, 1.0], at: P(i, sd * 3.7, 5.05, .9), color: '#2e5a44', shape: 'cyl' });
+    boxes.push({ size: [.38, .3, .38], at: P(i, sd * 3.7, 4.78, .9), color: '#ffe9a0', shape: 'cyl', ink: .01 });
+    boxes.push({ size: [.9, .07, .9], at: P(i, sd * 3.7, 4.72, .9), color: '#ffedb0', shape: 'cyl', ink: .008 }); }
   if (o.win !== false) { const wx = o.winX ?? -5.4;                                         // window curtains + valance
     for (const sd of [-1, 1]) boxes.push({ size: [.48, 3.05, .16], at: P(i, wx + sd * 1.58, 2.32, -2.82), color: o.curtain || '#8a5a6a', tex: 'cloth' });
     boxes.push({ size: [3.7, .42, .18], at: P(i, wx, 5.32, -2.82), color: o.curtain || '#8a5a6a', tex: 'cloth' }); }
@@ -54,8 +59,14 @@ function room(i, o) {
   if (o.shelfR) shelf(i, 6.9, o.jars);
   boxes.push({ size: [.9, .9, .18], at: P(i, 4.4, 4.6, -2.85), color: '#f2ead8', shape: 'cyl' });          // wall clock
   boxes.push({ size: [.08, .55, .05], at: P(i, 4.4, 4.75, -2.72), color: '#2b2026', ink: .01 });
-  boxes.push({ size: [.7, .9, .7], at: P(i, -4.6, 0, -2.3), color: '#b0583a', shape: 'cyl' });            // plant pot
-  boxes.push({ size: [1.1, 1.1, 1.1], at: P(i, -4.6, .8, -2.3), color: '#5f8a4a', shape: 'cyl' });
+  if (o.win !== false) { const wx = o.winX ?? -5.4;                                                 // radiator under the window
+    boxes.push({ size: [2.3, 1.15, .3], at: P(i, wx, .18, -2.78), color: '#d8d2c4', tex: 'cabinet' });
+    for (let n = 0; n < 6; n++) boxes.push({ size: [.12, 1.0, .1], at: P(i, wx - .92 + n * .37, .26, -2.6), color: '#b8b0a0' });
+    boxes.push({ size: [2.5, .1, .12], at: P(i, wx, .06, -2.62), color: '#8a8074', shape: 'cyl' }); }
+  for (const cx of [-3.4, 3.4]) {                                                                   // wall panel mouldings
+    boxes.push({ size: [3.5, .12, .08], at: P(i, cx, 4.95, -2.94), color: o.wains || '#5a6a58' });
+    boxes.push({ size: [3.5, .12, .08], at: P(i, cx, 1.62, -2.94), color: o.wains || '#5a6a58' });
+    for (const sd of [-1, 1]) boxes.push({ size: [.12, 3.45, .08], at: P(i, cx + sd * 1.72, 1.62, -2.94), color: o.wains || '#5a6a58' }); }
   for (const s of o.signs || []) signs.push({ text: s[0], x: C(i) + s[1], y: s[2], z: -2.8, w: s[3], h: s[4], bg: s[5] || '#f2ead8', fg: s[6] || '#8a2a2a' });
   for (const b of o.boxes || []) boxes.push({ size: b[0], at: P(i, b[1], b[2], b[3]), color: b[4], shape: b[5], tex: b[6], ry: b[7] });
   for (const t of o.tables || []) tables.push({ x: C(i) + t[0], z: t[1], w: t[2] || 3.4, d: 1.6, h: 1.15, color: '#8a623f' });
@@ -222,10 +233,8 @@ for (let n = 0; n < 26; n++) boxes.push({ size: [.22, .3, .05],
 room(13, { wall: '#e8d6a8', sign: 'NON-STICK PAN', floor: '#e0d2ae', tile: 1.6, wains: '#7a9a8a',
   rug: '#c84a3a', glass: '#f0c890', curtain: '#c8843a', counters: [[1.6, -1.9, 7.5, '#7a9a8a']], tables: [[-3.2, .8, 2.8]], stools: [[-4.4, .8], [-2.0, .8]],
   signs: [['✦', 2.6, 2.9, 1.6, 1.3, '#22303c', '#ffe9a0']],
-  boxes: [[[1.5, 3.7, 1.3], -5.6, 0, -2.2, '#e8ecee'], [[1.7, .14, 1.7], 2.6, 1.25, -1.9, '#3b3a40', 'cyl'],
-    [[1.45, .22, 1.45], 2.6, 1.39, -1.9, '#565a63', 'cyl'], [[1.1, .06, .22], 4.15, 1.45, -1.9, '#2b2026'],
-    [[.55, .5, .55], .4, 1.25, -2.0, '#c84a3a', 'cyl'], [[.34, .5, .34], 2.25, 1.62, -1.9, '#eef2f4', 'cyl'],
-    [[.26, .42, .26], 2.95, 1.62, -1.85, '#eef2f4', 'cyl']] });
+  boxes: [[[1.5, 3.7, 1.3], -5.6, 0, -2.2, '#e8ecee'],
+    [[.55, .5, .55], .4, 1.25, -2.0, '#c84a3a', 'cyl']] });   // hero pan is foreground, below
 
 B(13, [7.5, 1.55, .1], 1.6, 1.28, -2.92, '#a8c8b8', null, 'floor');      // kitchen tile backsplash
 for (const dx of [4.85, 5.55]) { B(13, [.05, .5, .05], dx, 3.75, -2.8, '#2b2026', 'cyl');
@@ -234,6 +243,156 @@ B(13, [2.2, .1, .45], -1.9, 3.35, -2.72, '#8a623f');
 for (let n = 0; n < 5; n++) B(13, [.3, .48, .3], -2.75 + n * .44, 3.45, -2.72, BOOKC[n % 6], 'cyl');  // spice jars
 for (let n = 0; n < 6; n++) B(13, [.16, .16, .06], -6.05 + (n % 3) * .45, 2.5 + (n > 2 ? .55 : 0), -1.52, BOOKC[n % 6], 'cyl');  // fridge magnets
 B(13, [.55, .62, .55], -.55, 1.25, -2.0, '#8fa9bc', 'cyl'); B(13, [.3, .18, .3], -.55, 1.87, -2.0, '#2b2026', 'cyl');  // kettle
+// S14 HERO PAN (pan-acting v2): the payoff is a foreground macro, not a counter
+// prop. Island top y1.25 at z.95; pan Ø1.7 centred dx.45, handle reaching to
+// Dan's hand at dx-.85; fried egg (white Ø.95 + yolk) centre dx.55; the
+// quasicrystal coating reads as a 10-fold gold star ringed round the egg:
+// 10 discs at r.68 + 10 radial spokes. In the 54.4 macro shot the pan spans
+// ~the full frame width, egg/star centre-right, Dan's face upper-left.
+B(13, [2.3, 1.25, 1.55], .25, 0, .95, '#7a9a8a', null, 'planks');        // kitchen island
+B(13, [2.5, .1, 1.75], .25, 1.25, .95, '#efe8dc');                       // island top
+B(13, [1.15, .1, 1.15], .45, 1.35, .95, '#3b3a40', 'cyl');               // burner
+B(13, [.95, .07, .95], .45, 1.38, .95, '#e07a2e', 'cyl');                // flame ring peeking out
+B(13, [1.7, .16, 1.7], .45, 1.45, .95, '#2e2c33', 'cyl');                // pan body
+B(13, [1.52, .07, 1.52], .45, 1.58, .95, '#565a63', 'cyl');              // pan coating surface
+B(13, [.95, .09, .24], -.72, 1.5, .95, '#2b2026');                       // handle to Dan's hand
+B(13, [.95, .08, .95], .55, 1.62, .9, '#f6f0e0', 'cyl');                 // egg white
+B(13, [.46, .2, .46], .55, 1.68, .9, '#e8a81c', 'cyl');                  // yolk
+for (let n = 0; n < 10; n++) { const a = n * Math.PI / 5;                 // 10-fold star
+  B(13, [.2, .06, .2], .55 + Math.cos(a) * .68, 1.64, .9 + Math.sin(a) * .68, '#ffe9a0', 'cyl');
+  B(13, [.34, .05, .1], .55 + Math.cos(a) * .56, 1.635, .9 + Math.sin(a) * .56, '#d9a832', null, null, -a * 180 / Math.PI); }
+B(13, [.5, .16, .5], -.62, 1.35, 1.42, '#2f5a7a', 'cyl');                // bowl of the material
+for (let n = 0; n < 5; n++) B(13, [.11, .08, .11], -.74 + (n % 3) * .13, 1.5, 1.36 + (n > 2 ? .14 : 0), '#ffe9a0', 'cyl');
+B(13, [.62, .05, .16], 1.18, 1.37, 1.48, '#8a623f', null, null, -24);    // spatula handle
+B(13, [.34, .05, .4], 1.42, 1.37, 1.34, '#4a505c', null, null, -24);     // spatula blade
+signs.push({ text: '✦', x: C(13) + 1.28, y: 3.6, z: -2.8, w: .55, h: .55, bg: '#22303c', fg: '#ffe9a0' });
+
+
+// ---------- env-v2 named dressing: 6-10 props/room inside the frame band ----------
+// Back-wall props z<=-2.2, foreground depth at |x|>=4.3,z>=3.3 (cropped edges,
+// fills the empty floor foreground); nothing on actor marks/paths or sign text.
+function frameArt(i, dx, y, w, h, art, dotsArt) { B(i, [w, h, .1], dx, y, -2.9, '#4a3226', null, 'planks');
+  B(i, [w - .24, h - .24, .12], dx, y + .12, -2.88, art);
+  if (dotsArt) for (let n = 0; n < 5; n++) B(i, [.17, .17, .06], dx - w / 2 + .45 + n * (w - .9) / 4, y + h / 2 - .1, -2.8, '#ffe9a0', 'cyl');
+  else for (let n = 0; n < 3; n++) B(i, [w - .7 - n * .3, .07, .05], dx - .1, y + h - .55 - n * .34, -2.8, '#5a6a72'); }
+function sconce(i, dx, y = 3.7) { B(i, [.16, .55, .16], dx, y, -2.82, '#8a6a1e', 'cyl');
+  B(i, [.46, .38, .46], dx, y + .52, -2.78, '#ffe9a0', 'cyl'); B(i, [.62, .1, .62], dx, y + .9, -2.78, '#8a6a1e', 'cyl'); }
+function bin(i, dx, z, col = '#6a7078') { B(i, [.62, .95, .62], dx, 0, z, col, 'cyl'); B(i, [.68, .12, .68], dx, .92, z, '#4a505c', 'cyl');
+  B(i, [.3, .22, .3], dx + .45, 0, z + .3, '#f6f0e0', 'cyl'); }                                     // waste bin + crumpled paper
+function floorBooks(i, dx, z, n = 4) { for (let s = 0; s < n; s++)
+  B(i, [.95 - s * .08, .24, .7 - s * .05], dx, s * .25, z, BOOKC[s % 6], null, null, s * 11 - 14); }
+function crateFG(i, sd, col = '#c8a870') { B(i, [1.6, 1.15, 1.25], sd * 4.45, 0, 3.55, col, null, 'planks');
+  B(i, [1.15, .8, .95], sd * 4.35, 1.15, 3.5, '#b89868', null, 'planks', sd * 14);
+  B(i, [.8, .22, .6], sd * 4.3, 1.95, 3.45, BOOKC[sd > 0 ? 1 : 0], null, null, sd * -9); }           // foreground crate stack
+function chairBack(i, dx, z, col = '#6b4a32') { B(i, [1.05, .16, .95], dx, .62, z, col, null, 'planks');
+  B(i, [1.05, 1.25, .14], dx, .78, z - .42, col, null, 'planks'); B(i, [.85, .5, .08], dx, 1.35, z - .34, '#8a623f');
+  for (const sx of [-1, 1]) B(i, [.13, .62, .13], dx + sx * .42, 0, z + .34, '#4a3226'); }
+function deskSet(i, dx, y, z) { B(i, [.72, .3, .55], dx, y, z, '#2c2c34');                           // rotary phone
+  B(i, [.42, .42, .12], dx, y + .3, z + .12, '#d9a832', 'cyl'); B(i, [.85, .16, .2], dx, y + .52, z, '#2c2c34');
+  B(i, [.3, .42, .3], dx + .95, y, z + .1, '#a8402f', 'cyl');                                       // mug
+  B(i, [.26, .4, .26], dx - .9, y, z + .08, '#2f5a7a', 'cyl');                                      // pencil cup
+  for (let n = 0; n < 3; n++) B(i, [.05, .55, .05], dx - .97 + n * .08, y + .35, z + .08, BOOKC[n], 'cyl'); }
+function calendar(i, dx, y) { B(i, [1.15, 1.5, .08], dx, y, -2.9, '#f6f0e0'); B(i, [1.15, .34, .1], dx, y + 1.16, -2.88, '#a8402f');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) B(i, [.13, .13, .04], dx - .38 + c * .19, y + .18 + r * .22, -2.84, '#8a9aa2'); }
+function coatHooks(i, dx) { B(i, [1.7, .22, .12], dx, 3.15, -2.9, '#6b4a32', null, 'planks');
+  for (let n = 0; n < 3; n++) { B(i, [.12, .3, .12], dx - .55 + n * .55, 2.9, -2.84, '#d9a832', 'cyl');
+    if (n !== 1) { B(i, [.55, 1.15, .22], dx - .55 + n * .55, 1.72, -2.82, n ? '#5a4a6a' : '#4a5a48', null, 'cloth');
+      B(i, [.62, .14, .5], dx - .55 + n * .55, 2.9, -2.8, '#2b2026', 'cyl'); } } }                   // coats + hats on hooks
+function sheetsFloor(i, list) { for (const [dx, z, ry] of list) B(i, [.85, .035, .62], dx, .012, z, '#f6f0e0', null, null, ry); }
+function chartGrid(i, dx, y, w = 2.0, h = 1.5) { B(i, [w, h, .09], dx, y, -2.9, '#e8e2d2');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++)
+    B(i, [w / 8, h / 6.5, .05], dx - w / 2 + .28 + c * w / 6.4, y + .16 + r * h / 4.6, -2.84, BOOKC[(r + c) % 6]); }
+function benchLamp(i, dx, y, z) { B(i, [.5, .1, .5], dx, y, z, '#3a3f48', 'cyl');                    // visible bench practical
+  B(i, [.08, .95, .08], dx - .18, y + .1, z, '#3a3f48', 'cyl'); B(i, [.08, .08, .75], dx - .18, y + 1.02, z + .3, '#3a3f48');
+  B(i, [.55, .34, .55], dx - .18, y + .72, z + .62, '#2e5a44', 'cyl'); B(i, [.36, .14, .36], dx - .18, y + .64, z + .62, '#ffe9a0', 'cyl'); }
+function trayStack(i, dx, y, z) { for (let s = 0; s < 3; s++) { B(i, [1.05, .09, .78], dx, y + s * .3, z, '#8a623f', null, 'planks');
+    B(i, [.9, .16, .64], dx, y + .09 + s * .3, z, '#f2ead8'); } }                                    // in/out trays
+function aisleRunner(i, col) { stripes.push({ at: [C(i), 2.6], size: [2.5, 7.6], color: col, tex: 'sand', tile: 1.0, y: .01 });
+  stripes.push({ at: [C(i), 2.6], size: [2.0, 7.6], color: '#e3d3ae', tex: 'sand', tile: 1.0, y: .014 }); }
+function stageSteps(i) { B(i, [3.4, .28, 1.0], 0, 0, -.55, '#6b4a32', null, 'planks');
+  B(i, [3.4, .28, .7], 0, .28, -.85, '#7a5638', null, 'planks'); B(i, [11.5, .5, .18], 0, 0, -.02, '#4a3226', null, 'planks'); }
+function sideTable(i, dx, z) { B(i, [1.15, .12, .9], dx, 1.02, z, '#6b4a32', null, 'planks');
+  for (const sx of [-1, 1]) B(i, [.13, 1.02, .13], dx + sx * .45, 0, z, '#4a3226');
+  B(i, [.34, .55, .34], dx - .25, 1.14, z, '#bfe0d8', 'cyl'); B(i, [.26, .34, .26], dx + .3, 1.14, z + .1, '#f2ead8', 'cyl'); }  // pitcher + glass
+
+// office x3 (0,4,14): framed print, calendar, coat hooks, chair, phone set, bin, floor books, crate, sheets
+for (const i of [0, 4, 14]) { frameArt(i, -3.35, 3.15, 1.9, 1.45, '#22303c', true); calendar(i, 4.55, 2.15);
+  coatHooks(i, -4.55); chairBack(i, i === 4 ? .6 : 0, -2.15); deskSet(i, -1.15, 1.15, -1.85);
+  bin(i, 4.65, -2.25); floorBooks(i, -4.7, -1.55, 5); crateFG(i, 1); sheetsFloor(i, [[-3.1, 3.4, 18], [2.9, 4.1, -24], [.4, 4.7, 8]]); }
+// lab (1): bench lamp, chart grid, sample trays, sink+faucet, extra stool, crate, cable trunking, bin
+benchLamp(1, 4.35, 1.25, -2.0); chartGrid(1, 3.35, 3.3); trayStack(1, -.7, 1.25, -2.05);
+B(1, [1.5, .3, 1.0], -.7, .95, -1.75, '#9ab8c8'); B(1, [.1, .7, .1], -1.25, 1.25, -2.15, '#c8c8c8', 'cyl');
+B(1, [.1, .1, .6], -1.25, 1.92, -1.9, '#c8c8c8'); stools.push({ x: C(1) + 3.3, z: -.15, h: .55 });
+crateFG(1, -1, '#9aa88e'); B(1, [9.5, .18, .14], 0, 2.05, -2.9, '#8fa9bc'); bin(1, -4.7, -2.25, '#3e5a54');
+// labclose (2): oscilloscope, bench lamp, chart, sample boxes, stool, crate, bin, floor books
+B(2, [1.35, 1.05, .95], -3.55, 1.25, -1.95, '#4a505c'); B(2, [.95, .72, .08], -3.65, 1.45, -1.45, '#9fe8c8');
+for (let n = 0; n < 3; n++) B(2, [.16, .16, .1], -2.95, 1.42 + n * .3, -1.45, '#d9a832', 'cyl');
+benchLamp(2, 4.45, 1.25, -2.0); chartGrid(2, 4.35, 3.55, 1.7, 1.25); floorBooks(2, 4.75, -1.5, 4);
+stools.push({ x: C(2) - 3.5, z: -.1, h: .55 }); crateFG(2, 1, '#9aa88e'); bin(2, -4.75, -2.25, '#3e5a54');
+sheetsFloor(2, [[2.6, 3.6, -16], [-2.8, 4.3, 22]]);
+// dome (3): 3 hanging lanterns (the stars' source), tile band, cushion benches, brass posts, floor stars, niches
+for (const dx of [-3.1, 3.1]) { B(3, [.05, 1.3, .05], dx, 6.9, -1.2, '#2b2026', 'cyl');
+  B(3, [.46, .6, .46], dx, 6.32, -1.2, '#ffe9a0', 'cyl'); B(3, [.6, .12, .6], dx, 6.92, -1.2, '#8a6a1e', 'cyl');
+  B(3, [.6, .1, .6], dx, 6.24, -1.2, '#8a6a1e', 'cyl'); }
+for (let n = 0; n < 17; n++) B(3, [.46, .46, .08], -4.8 + n * .6, 1.52, -2.9, n % 2 ? '#2a3a5e' : '#c8a86a');
+for (const sd of [-1, 1]) { B(3, [2.6, .55, 1.0], sd * 4.35, 0, -1.9, '#7a2e4a', null, 'cloth');
+  B(3, [2.6, .3, .35], sd * 4.35, .55, -2.25, '#c8a86a', null, 'cloth'); frameArt(3, sd * 4.45, 3.0, 1.5, 1.9, '#2a3a5e', true);
+  B(3, [.18, 1.15, .18], sd * 2.9, 0, 2.9, '#8a6a1e', 'cyl'); B(3, [.34, .3, .34], sd * 2.9, 1.15, 2.9, '#d9a832', 'cyl'); }
+for (const [dx, z] of [[-2.2, 4.2], [1.8, 4.8], [3.6, 3.4], [-3.8, 3.2]])
+  stripes.push({ at: [C(3) + dx, z], size: [.85, .85], color: '#c8a86a', y: .012, ry: 45 });
+// corridor (5): bench, posters, handrail, door mat, bin, floor books, crate, sconce pair in frame
+benches.push({ x: C(5) + 4.15, z: -2.15, w: 3.2, ry: 0, color: '#7a4a3a' });
+frameArt(5, -3.3, 3.2, 1.7, 1.35, '#d8e2dc', true); frameArt(5, -.4, 3.35, 1.5, 1.2, '#f0d890', false);
+B(5, [12.5, .14, .16], 0, 1.95, -2.86, '#8a623f', null, 'planks');
+stripes.push({ at: [C(5) - 5.8, -.9], size: [2.6, 1.7], color: '#5a4a3a', tex: 'sand', tile: .9, y: .01 });
+bin(5, -4.55, -2.3); floorBooks(5, 5.15, -1.35, 3); crateFG(5, -1); sconce(5, -4.35); sconce(5, 4.35);
+// hall x3 (6,7,8): sconces, stage steps/skirting, side table, aisle runner, curtain tiebacks, seat-back FG, crate
+for (const i of [6, 7, 8]) { sconce(i, -4.6, 3.9); sconce(i, 4.6, 3.9); stageSteps(i); sideTable(i, -3.15, -1.75);
+  aisleRunner(i, '#7a3040'); crateFG(i, 1, '#8a6a52');
+  for (const sd of [-1, 1]) { B(i, [.3, 1.5, .3], sd * 4.55, 1.1, -2.72, '#d9a832', 'cyl');
+    B(i, [1.5, 1.05, .28], sd * 4.55, 0, 4.35, '#5a3436', null, 'cloth'); } }                        // tieback + foreground seat back
+paperStack(6, -4.6, 0, -2.1, 4); paperStack(7, 4.6, 0, -2.1, 4);                                   // lecture notes stacks
+// journal (9): desk lamp, trays, calendar, chair, bin, crate, sheets, coat hooks
+bankerLamp(9, -2.15, 1.15, -1.8); trayStack(9, 2.85, 1.15, -1.95); calendar(9, -4.55, 2.3);
+chairBack(9, 0, -2.15, '#4a4e57'); bin(9, 4.7, -2.25); crateFG(9, -1, '#a89880'); coatHooks(9, 4.55);
+sheetsFloor(9, [[-2.7, 3.5, 14], [1.9, 4.2, -20], [3.8, 3.3, 30]]);
+// press (10): hanging bulb over press, ink cans, drying rack+sheets, stool, crate, poster, bin, floor books
+B(10, [.05, 1.9, .05], 5.15, 6.4, -1.6, '#2b2026', 'cyl'); B(10, [.42, .42, .42], 5.15, 6.0, -1.6, '#ffe9a0', 'cyl');
+B(10, [.75, .3, .75], 5.15, 6.42, -1.6, '#2e5a44', 'cyl');
+for (let n = 0; n < 4; n++) B(10, [.4, .55, .4], -3.6 + n * .55, 1.15, -1.85, BOOKC[n], 'cyl');
+for (const sd of [-1, 1]) B(10, [.12, 2.6, .12], -4.35 + (sd > 0 ? 2.2 : 0), 0, -2.35, '#6b4a32');
+B(10, [2.35, .12, .12], -3.25, 2.5, -2.35, '#6b4a32');
+for (let n = 0; n < 3; n++) B(10, [.62, .85, .05], -3.95 + n * .72, 1.6, -2.33, '#f6f0e0', null, null, n * 6 - 6);
+stools.push({ x: C(10) + 3.6, z: -.2, h: .55 }); crateFG(10, 1); frameArt(10, -3.4, 3.7, 1.8, 1.3, '#f6f0e0', false);
+bin(10, -4.75, -1.6); floorBooks(10, 4.75, -.9, 3);
+// phones (11): desk lamps x2, directory stacks, chairs, cable trunking, calendar, crate, bin, sheets
+bankerLamp(11, -4.35, 1.15, -1.15); bankerLamp(11, 4.35, 1.15, -1.15);
+floorBooks(11, -4.75, -2.2, 5); floorBooks(11, 4.75, -2.2, 4);
+chairBack(11, -3.4, -1.85, '#3a5a6a'); chairBack(11, 3.4, -1.85, '#3a5a6a');
+B(11, [11.5, .18, .14], 0, 1.7, -2.9, '#7a9ab0'); calendar(11, .2, 4.35);
+crateFG(11, -1, '#8aa0a8'); bin(11, 4.85, -1.35, '#3a5a6a'); sheetsFloor(11, [[-2.2, 3.8, 12], [2.4, 4.4, -18]]);
+// nobel (12): sconces, gold stanchions+rope, flower stands, stage steps, aisle runner, side table, crate
+sconce(12, -4.6, 3.9); sconce(12, 4.6, 3.9); stageSteps(12); aisleRunner(12, '#8a2432'); sideTable(12, 3.3, -1.75);
+for (const sd of [-1, 1]) { B(12, [.16, 1.25, .16], sd * 1.85, 0, 1.9, '#8a6a1e', 'cyl');
+  B(12, [.32, .3, .32], sd * 1.85, 1.25, 1.9, '#d9a832', 'cyl');
+  B(12, [.55, 1.5, .55], sd * 4.55, 0, -2.1, '#6a2430', null, 'planks');
+  B(12, [.42, .6, .42], sd * 4.55, 1.5, -2.1, '#d8e2dc', 'cyl');
+  for (let n = 0; n < 5; n++) B(12, [.3, .3, .3], sd * 4.55 - .35 + (n % 3) * .35, 2.05 + (n > 2 ? .3 : 0), -2.1, BOOKC[n], 'cyl'); }
+B(12, [3.7, .14, .14], 0, 1.08, 1.9, '#8a2432', null, 'cloth'); crateFG(12, 1, '#a88a5a');
+// kitchen (13): pendant over counter, utensil rail, fruit bowl, dish rack, oven front, towel, recipe card, crate, bin
+B(13, [.05, 1.8, .05], 1.6, 6.5, -1.5, '#2b2026', 'cyl'); B(13, [.95, .48, .95], 1.6, 5.05, -1.5, '#c8843a', 'cyl');
+B(13, [.4, .3, .4], 1.6, 4.78, -1.5, '#ffe9a0', 'cyl');
+B(13, [3.4, .1, .1], 3.9, 3.05, -2.8, '#8a623f');
+for (let n = 0; n < 4; n++) { B(13, [.07, .75, .07], 2.7 + n * .8, 2.3, -2.78, '#4a505c', 'cyl');
+  B(13, [.22, .3, .08], 2.7 + n * .8, 2.02, -2.78, '#9aa4ac'); }                                      // hanging utensils
+B(13, [.95, .32, .95], -3.2, 1.15, .8, '#7a9a8a', 'cyl');
+for (let n = 0; n < 5; n++) B(13, [.34, .34, .34], -3.5 + (n % 3) * .32, 1.42 + (n > 2 ? .26 : 0), .8, ['#c84a3a', '#e0a83a', '#8ab84a'][n % 3], 'cyl');
+B(13, [1.25, .14, .8], 4.6, 1.25, -1.95, '#8a623f', null, 'planks');
+for (let n = 0; n < 4; n++) B(13, [.62, .62, .07], 4.25 + n * .24, 1.39, -1.95, '#f2ead8', 'cyl');    // dish rack plates
+B(13, [1.7, 1.05, .12], .1, .08, -1.12, '#3b3a40'); B(13, [1.35, .62, .08], .1, .28, -1.05, '#565a63');
+B(13, [1.45, .1, .1], .1, 1.02, -1.02, '#c8c8c8', 'cyl');                                           // oven front + handle
+B(13, [.55, .95, .08], 1.35, .25, -1.08, '#c84a3a', null, 'cloth');                                 // tea towel
+frameArt(13, -3.35, 3.35, 1.5, 1.15, '#f6f0e0', false); crateFG(13, 1, '#b89a6a'); bin(13, -4.8, -1.5, '#7a9a8a');
 
 // ---------- cast ----------
 const cast = {}, acts = {};
@@ -416,17 +575,46 @@ act('dan13', [{ clip: 'react', t0: 50.13, params: { kind: 'slump', deg: 9, hold:
 act('phot13', [{ clip: 'raise_prop', t0: 51.15, params: { side: 'R', to: 'chest', prop: 'cam13' }, hold: 1.0, out: 7 }],
   [F(49.5, 'open', 'up', 'smile'), F(51.15, 'stare', 'knit', 'smile')], [lookAt(12, 0, 2.5, -.6, 49.5)]);
 
-// S14 52.3-55.9 kitchen pan, the star in the coating
-add('dan14', 'engineer', 13, .2, .4, 14); add('cook14', 'chef', 13, -3.4, .2, 24);
-act('dan14', [{ clip: 'point', t0: 53.02, params: { side: 'R', dir: [.75, .05, .5] }, hold: 1.1, out: 6 },
-  { clip: 'react', t0: 54.4, params: { kind: 'recoil', deg: 9, hold: 24, back: 9 } },
-  { clip: 'shake', t0: 54.86, params: { side: 'both', count: 3, amp: .06 } }],
-  [F(52.3, 'open', 'up', 'smile'), F(53.4, 'wide', 'up', 'o'), F(54.4, 'arc', 'up', 'crescent', false, { hold: true })],
-  [lookAt(13, 2.6, 1.7, -1.9, 52.3), lookAt(13, 2.6, 3.4, -2.7, 54.4)]);
-act('cook14', [{ clip: 'react', t0: 53.4, params: { kind: 'jolt', deg: 8, hold: 20, back: 8 } },
-  { clip: 'wave', t0: 54.66, params: { side: 'R', hold: 12 } }],
-  [F(52.3, 'open', 'up', 'flat'), F(53.4, 'wide', 'up', 'o'), F(54.66, 'arc', 'up', 'smile', false, { hold: true })],
-  [lookAt(13, 2.6, 1.7, -1.9, 52.3)]);
+// S14 52.3-55.9 kitchen pan, the star in the coating (pan-acting v2).
+// Dan owns all 10 words (render.mjs OWNERS dan14=10, visemes on); a face key,
+// a body clip and a held gaze land on EVERY word start (voice-words.json):
+//   والمواد 52.37 point L at star   اللي 52.76 lean over pan
+//   اكتشفها 53.02 point L at egg    بتدخل 53.40 flick material bowl->pan
+//   دلوقتي 53.66 hop + gaze camera  في 54.23 lean in, gaze egg
+//   الطاسة 54.40 macro cut: point L down at pan, wide eyes (no arc)
+//   اللي 54.66 talk_hands R         بتطبخ 54.86 shake L = shake the pan
+//   فيها 54.94 point at star + hop, gaze camera; wave fills the tail.
+add('dan14', 'engineer', 13, -.35, .55, 16); add('cook14', 'chef', 13, 1.65, -.9, -22);
+const PAN = [13, .55, 1.66, .9], CAM14 = [13, .2, 2.5, 9];
+act('dan14', [{ clip: 'point', t0: 52.37, params: { side: 'L', dir: [.85, -.3, .45] }, hold: .3, out: 5 },
+  { clip: 'lean_over', t0: 52.76, params: { deg: 15 } },
+  { clip: 'point', t0: 53.02, params: { side: 'L', dir: [.9, -.38, .4] }, hold: .28, out: 5 },
+  { clip: 'flick_toss', t0: 53.4, params: { side: 'L', hold: 6 } },
+  { clip: 'lean_back', t0: 53.6, params: { to: 0 } },
+  { clip: 'hop_bounce', t0: 53.66, params: { height: .2, count: 1 } },
+  { clip: 'lean_over', t0: 54.23, params: { deg: 14 } },
+  { clip: 'lean_back', t0: 54.4, params: { to: 0 } },
+  { clip: 'point', t0: 54.4, params: { side: 'L', dir: [.85, -.45, .4] }, hold: .18, out: 5 },
+  { clip: 'talk_hands', t0: 54.66, params: { dur: .55, side: 'R', seed: 14 } },
+  { clip: 'shake', t0: 54.86, params: { side: 'L', count: 4, amp: .08 } },
+  { clip: 'point', t0: 54.94, params: { side: 'L', dir: [.85, -.35, .45] }, hold: .5, out: 6 },
+  { clip: 'hop_bounce', t0: 55.0, params: { height: .22, count: 1 } },
+  { clip: 'wave', t0: 55.3, params: { side: 'R', hold: 10 } }],
+  [F(52.3, 'open', 'up', 'smile', false), F(52.37, 'wide', 'up', 'o', false),
+   F(52.76, 'stare', 'knit', 'smile', false), F(53.02, 'wide', 'up', 'smile', false),
+   F(53.4, 'wide', 'up', 'o', false), F(53.66, 'wide', 'up', 'smile', false),
+   F(54.23, 'stare', 'knit', 'tight', false), F(54.4, 'wide', 'up', 'o', false),
+   F(54.66, 'open', 'up', 'smile', false), F(54.86, 'wide', 'knit', 'smile', false),
+   F(54.94, 'open', 'up', 'crescent', false)],
+  [{ ...lookAt(...PAN, 52.3), gaze: 'hold' }, { ...lookAt(...PAN, 53.02), gaze: 'hold' },
+   { ...lookAt(...CAM14, 53.66), gaze: 'hold' }, { ...lookAt(...PAN, 54.23), gaze: 'hold' },
+   { ...lookAt(...PAN, 54.4), gaze: 'hold' }, { ...lookAt(...CAM14, 54.94), gaze: 'hold' }]);
+act('cook14', [{ clip: 'point', t0: 52.37, params: { side: 'R', dir: [-.8, -.3, .5] }, hold: .9, out: 6 },
+  { clip: 'react', t0: 53.4, params: { kind: 'jolt', deg: 9, hold: 16, back: 8 } },
+  { clip: 'wave', t0: 53.66, params: { side: 'R', hold: 12 } }],
+  [F(52.3, 'open', 'up', 'flat', false), F(53.4, 'wide', 'up', 'o', false),
+   F(53.66, 'open', 'up', 'smile', false)],
+  [{ ...lookAt(...PAN, 52.3), gaze: 'hold' }]);
 
 // S15 55.9-61.07 loop office: he was right, the book was WRONG
 add('mgr15', 'boss', 14, 1.5, .2, -24); add('dan15', 'engineer', 14, -1.5, .7, 22); add('col15', 'blind2_ines', 14, -3.9, -.4, 14);
@@ -459,61 +647,152 @@ const props = [
   { id: 'book15', kind: 'book', owner: 'mgr15', in: 'hand:L', open: 0, color: '#a8402f', w: .42, h: .58, rot: [0, 0, 14] },
 ];
 
-// ---------- shots: Stage 2 camera angles (cameras/dread_cuts recipe, file kept as-is) ----------
-// Hard cut on a word start (captions/voice-words.json) or locked action beat, every
-// 0.9-2.9s, never two near-identical angles in a row. Lens fov 26-33 (close 26-28),
-// camera at chest-to-head height (y 2.35-3.0, face target y~2.5; seated dan y~1.95).
-// Every shot moves: push-in ~10-15% (z -0.9..-1.6) plus a lateral glide (x 0.5-1.4,
-// ~7-12deg orbit feel); roll 2.5-3.5deg, sign alternates shot to shot. Word owner
-// is framed close (head ~1/3 frame width) or in a two-shot with the reactor; wide
-// only to establish a room/sign. Last shot pushes in on dan, the one who knows.
-// Acting/voice/timings/cast/sets/props untouched: this block replaces shots only.
-// Row: [room, t0, t1, cam0, target0, cam1, target1, fov, roll]  (dx,y,z rel. room)
+// ---------- shots: camera v2 (Araby note: one dizzy move repeated -> variety) ----------
+// Grammar from cameras/*.json, calmed for a fact story (combined/camera-acting.md):
+// dread_cuts base (hard cut ON a word start, fov 26-36, never two near-identical
+// angles in a row) + watcher park for reactions/hops + found_footage whip (aim
+// only, 0.2 s, lands ON the word) + one_take track for walkers. NO template:
+// every row declares its move and no move repeats back-to-back. Roll is 0 or a
+// constant +-1 deg inside a shot (v1 flipped +-2.5..3.5 -> -0.7x every 1-2 s:
+// the horizon seesaw Araby felt). Moving shots glide, LAND (stop key at 62%),
+// then micro-drift; static rows park while the acting carries the frame.
+// Owner ~half frame height on singles (dist ~10-11.5, fov 26-29); wide pull
+// rows are the sign-hero shots (stamp sign whole in frame) before cutting close.
+// Lecture Dan is framed dead-centre frontal so audience neighbours overlap only
+// his edges, never his face; Pauling singles are close enough that the narrow
+// 9:16 frame excludes foreground audience heads entirely.
+// Row: [room, t0, t1, move, cam0, target0, cam1, target1, fov, roll, opt?]
+// opt: { whipAt } aim-whip lands on that word; { landAt, fov1 } late land.
 const SHOTS = [
-  [0, 0, 1.8, [1.4, 2.75, 14.6], [0, 2.35, 0], [0.5, 2.65, 13.2], [0, 2.35, 0], 33, 2.5], // mgr+dan two-shot, book
-  [0, 1.8, 3.59, [-0.1, 2.6, 9.8], [-1.5, 2.45, 0.5], [-0.8, 2.55, 8.7], [-1.5, 2.45, 0.5], 27, -3], // dan recoil close
-  [0, 3.59, 4.75, [2.7, 2.65, 9.6], [1.5, 2.5, 0.2], [2, 2.6, 8.5], [1.5, 2.5, 0.2], 27, 3], // mgr shame close
-  [0, 4.75, 5.6, [0.2, 2.6, 13.2], [0, 2.35, 0], [-0.5, 2.55, 12], [-0.3, 2.35, 0], 31, -2.5], // OUT point, both
-  [1, 5.6, 6.96, [-1.6, 2.65, 12.7], [-0.4, 2.3, 0.5], [0.2, 2.6, 11.6], [1, 2.3, 0.2], 30, 2.5], // follow dan walk to bench
-  [1, 6.96, 8.16, [2.9, 2.6, 9.6], [1.5, 2.2, -0.8], [2.2, 2.55, 8.6], [1.5, 2.25, -0.8], 27, -3], // dan+microscope lean
-  [1, 8.16, 10.3, [0.4, 2.65, 9.4], [1.15, 2.45, 0.1], [1, 2.6, 8.3], [1.15, 2.45, 0.1], 26, 3.5], // dan impossible recoil close
-  [2, 10.3, 11.63, [-3.2, 2.8, 13], [-1.4, 2.7, -1], [-2.5, 2.7, 11.8], [-1.4, 2.7, -1], 31, -2.5], // dan+10-dot board
-  [2, 11.63, 13.01, [-1, 2.65, 9.6], [-2, 2.55, 0], [-1.6, 2.6, 8.5], [-2, 2.55, 0], 27, 3], // dan ordered atoms close
-  [2, 13.01, 14.3, [3.9, 2.75, 10.8], [2.9, 2.6, -0.5], [3.2, 2.65, 9.7], [2.9, 2.6, -0.5], 28, -3], // colleague+IMPOSSIBLE
-  [3, 14.3, 15.68, [0, 3, 13.2], [0, 3, -1], [-0.7, 2.9, 12], [-0.2, 2.9, -1], 33, 2.5], // dome wide, dan centre
-  [3, 15.68, 16.87, [0.6, 2.7, 9.8], [-0.6, 2.55, 0.6], [-0.1, 2.65, 8.7], [-0.6, 2.55, 0.6], 27, -3], // dan arabesque close
-  [3, 16.87, 18.5, [-1.8, 2.8, 13.4], [-0.3, 2.7, 0], [-1, 2.7, 12.2], [-0.3, 2.7, 0], 31, 3], // never repeats, dan+cols
-  [4, 18.5, 20.01, [2.8, 2.65, 10], [1.8, 2.5, 0.1], [2.1, 2.6, 8.9], [1.8, 2.5, 0.1], 27, -3], // professor mgr close
-  [4, 20.01, 22, [-0.5, 2.65, 9.8], [-1.6, 2.5, 0.5], [-1.2, 2.6, 8.7], [-1.6, 2.5, 0.5], 27, 3], // dan not-in-book close
-  [5, 22, 23.97, [-0.4, 2.65, 12.4], [-1.6, 2.35, 0.6], [-1.8, 2.6, 11.3], [-2.9, 2.3, 0.4], 30, -2.5], // follow dan slump walk
-  [5, 23.97, 24.82, [5.4, 2.65, 9.6], [4.6, 2.5, -0.3], [4.9, 2.6, 8.6], [4.6, 2.5, -0.3], 27, 3], // colleague smug, book is right
-  [5, 24.82, 26.4, [-8.2, 2.8, 6.4], [-4, 2.35, 0.3], [-8.6, 2.75, 5.4], [-4.4, 2.3, 0.1], 28, -3], // dan fired, walk out follow
-  [6, 26.4, 28.92, [1.2, 2.75, 13.6], [0, 2.55, -1], [0.4, 2.65, 12.4], [-0.8, 2.55, -0.8], 31, 2.5], // Pauling arrives, aud fg edges
-  [6, 28.92, 30.3, [-1.2, 2.7, 13.2], [-2.4, 2.4, 0], [-1.8, 2.65, 12], [-2.4, 2.4, 0], 30, -3], // Pauling Nobel x2 + dan slump edge
-  [7, 30.3, 32.02, [1.1, 2.7, 10.4], [0, 2.6, -1], [0.5, 2.65, 9.3], [0, 2.6, -1], 27, 3], // Pauling denial close
-  [7, 32.02, 33.34, [-1.2, 2.7, 10.2], [0, 2.6, -1], [-0.6, 2.65, 9.1], [0, 2.6, -1], 27, -3], // Pauling quasicrystals close, opp side
-  [7, 33.34, 34.4, [-1, 2.7, 13], [-1.2, 2.45, 0], [-1.6, 2.65, 11.9], [-1.4, 2.45, 0], 30, 2.5], // only scientists, Pauling+dan
-  [8, 34.4, 37.26, [0.4, 2.75, 11.8], [-0.8, 2.6, -1], [-0.3, 2.65, 10.6], [-0.8, 2.6, -1], 30, -2.5], // Pauling repeats lecture
-  [8, 37.26, 38.33, [-0.8, 3.3, 14.2], [-2.8, 2.15, 1.2], [-1.4, 3.2, 13], [-2.8, 2.15, 1.2], 30, 3], // dan two years, aisle medium (face down in locked slump)
-  [8, 38.33, 39.3, [-1.4, 2.7, 13.4], [-1.8, 2.45, 0], [-2, 2.65, 12.2], [-1.8, 2.45, 0], 31, -3], // nobody believes, both
-  [9, 39.3, 40.28, [2.5, 2.65, 10], [1.4, 2.5, -0.1], [1.9, 2.6, 8.9], [1.4, 2.5, -0.1], 27, 3], // editor rejection close
-  [9, 40.28, 42.1, [-0.7, 2.7, 11.6], [-1.7, 2.6, 0.4], [-1.3, 2.65, 10.5], [-1.7, 2.6, 0.4], 28, -3], // dan+NOT OF INTEREST
-  [10, 42.1, 44.17, [0.2, 2.7, 13.6], [-0.2, 2.45, 0.4], [-0.5, 2.65, 12.4], [-0.2, 2.45, 0.4], 32, 2.5], // dan+allies hands
-  [10, 44.17, 45.3, [-0.4, 2.7, 9.8], [-1.6, 2.6, 0.6], [-1, 2.65, 8.7], [-1.6, 2.6, 0.6], 27, -3], // dan FOUND paper close
-  [11, 45.3, 47.86, [0, 2.75, 14], [0, 2.45, 0.4], [0.7, 2.65, 12.8], [0, 2.45, 0.4], 32, 2.5], // dan centre, phones edges
-  [11, 47.86, 49.5, [1, 2.65, 9.8], [0, 2.55, 0.8], [0.4, 2.6, 8.7], [0, 2.55, 0.8], 27, -3], // we found it too, dan hop close
-  [12, 49.5, 51.1, [0.9, 2.8, 12.8], [0, 2.7, -0.6], [0.3, 2.7, 11.6], [0, 2.7, -0.6], 30, 2.5], // 29 YEARS dan medium
-  [12, 51.1, 52.3, [-0.9, 2.7, 10], [0, 2.6, -0.6], [-0.4, 2.65, 8.9], [0, 2.6, -0.6], 27, -3], // Nobel dan close
-  [13, 52.3, 54.4, [1.8, 2.65, 12.4], [1.3, 2.2, -0.8], [1.2, 2.6, 11.3], [1.3, 2.25, -0.8], 30, 2.5], // dan+pan
-  [13, 54.4, 55.9, [1.3, 2.7, 9.8], [0.4, 2.6, 0], [0.8, 2.65, 8.7], [0.4, 2.6, 0], 27, -3], // dan pan star close
-  [14, 55.9, 58.37, [-1.2, 2.7, 13.8], [0, 2.4, 0], [-0.4, 2.65, 12.6], [0, 2.4, 0], 32, -2.5], // loop office echo, closer
-  [14, 58.37, 59.76, [-0.3, 2.65, 9.6], [-1.5, 2.55, 0.5], [-0.9, 2.6, 8.5], [-1.5, 2.55, 0.5], 27, 3], // dan impossible->right close
-  [14, 59.76, 61.07, [0.6, 2.7, 12.2], [-0.6, 2.65, 0], [0, 2.65, 10.6], [-0.6, 2.65, 0], 28, -3], // final push dan+WRONG, mgr edge
+  [0, 0, 1.8, 'pull', [0.2, 2.6, 12.8], [0, 2.0, 0.3], [0, 2.55, 13.6], [0, 2.0, 0.3], 31, 0], // mgr+dan+book reveal
+  [0, 1.8, 3.59, 'orbit', [-2.8, 2.5, 10.6], [-1.5, 1.85, 0.6], [-0.6, 2.45, 10.9], [-1.5, 1.85, 0.6], 27, -1], // dan recoil arc
+  [0, 3.59, 5.87, 'whip', [2.3, 2.55, 11.5], [1.5, 1.9, 0.2], [2.3, 2.55, 11.5], [-0.8, 1.95, 0.5], 29, 1, { whipAt: 4.75 }], // mgr shame -> whip to dan on اطلع
+  [1, 5.87, 6.96, 'track', [-1.2, 2.55, 11.8], [-0.4, 1.9, 0.5], [0.6, 2.5, 11.8], [1.15, 1.85, 0.2], 28, 0], // follow dan to bench
+  [1, 6.96, 8.16, 'push', [3.2, 2.5, 10.8], [1.5, 1.7, -0.5], [3.05, 2.45, 10.1], [1.5, 1.7, -0.5], 27, 0], // dan+microscope, scope clear of head
+  [1, 8.16, 9.05, 'orbit', [0.4, 2.5, 10.7], [1.15, 1.9, 0.1], [1.8, 2.45, 10.9], [1.15, 1.9, 0.1], 26, 1], // recoil arc
+  [1, 9.05, 10.39, 'static', [1.9, 2.5, 10.6], [1.15, 1.85, 0.1], [1.9, 2.5, 10.6], [1.15, 1.85, 0.1], 26, 0], // park on مستحيلة + silence
+  [2, 10.39, 11.63, 'pull', [-2.4, 2.6, 11.6], [-1.1, 2.2, -1], [-2.2, 2.6, 12.6], [-1.1, 2.2, -1], 30, 0], // dan+10-dot board whole
+  [2, 11.63, 13.01, 'push', [-1.4, 2.5, 10.9], [-2.2, 1.85, 0.6], [-1.5, 2.45, 10.2], [-2.2, 1.85, 0.6], 27, -1], // ordered atoms close
+  [2, 13.01, 14.36, 'whip', [0.4, 2.55, 11.8], [-2.0, 1.9, 0.6], [0.4, 2.55, 11.8], [3.6, 2.1, 0], 30, 0, { whipAt: 13.53 }], // dan -> colleague+IMPOSSIBLE on مستحيل
+  [3, 14.36, 15.68, 'pull', [0, 2.9, 14.6], [0, 2.7, -1], [-0.2, 2.85, 15.6], [0, 2.7, -1], 36, 0], // dome + star signs whole
+  [3, 15.68, 16.87, 'orbit', [-1.6, 2.5, 10.8], [-0.6, 1.85, 0.9], [0.4, 2.45, 11], [-0.6, 1.85, 0.9], 27, 1], // arabesque arc
+  [3, 16.87, 18.61, 'static', [-0.4, 2.55, 12], [-0.6, 1.9, 0.8], [-0.4, 2.55, 12], [-0.6, 1.9, 0.8], 29, 0], // never repeats, held
+  [4, 18.61, 20.01, 'push', [2.6, 2.55, 10.9], [1.8, 1.9, 0.1], [2.5, 2.5, 10.2], [1.8, 1.9, 0.1], 27, 1], // professor close
+  [4, 20.01, 22.1, 'pull', [-0.8, 2.6, 12.2], [-0.6, 2.3, -0.5], [-0.4, 2.65, 14.6], [-0.6, 2.3, -0.5], 33, 0], // NOT IN THE BOOK whole
+  [5, 22.1, 23.97, 'track', [-0.6, 2.55, 12], [-1.8, 1.9, 0.6], [-3.2, 2.5, 12], [-4.2, 1.85, 0.2], 29, 0], // follow slump walk
+  [5, 23.97, 24.82, 'orbit', [3.9, 2.5, 10.7], [4.6, 1.9, -0.3], [5.2, 2.45, 10.9], [4.6, 1.9, -0.3], 27, -1], // colleague smug arc
+  [5, 24.82, 26.51, 'pull', [-3.4, 2.65, 13.2], [-4.0, 2.3, -0.8], [-3.2, 2.7, 15.8], [-4.0, 2.3, -0.8], 34, 0], // fired: dan+EXIT whole
+  [6, 26.51, 28.92, 'track', [-1.4, 2.7, 12.6], [-1.6, 2.1, -0.8], [0.4, 2.65, 12.6], [0, 2.1, -1], 30, 0], // Pauling entrance, NOBEL x2 whole
+  [6, 28.92, 30.39, 'static', [-3.4, 2.75, 10.2], [-3.4, 1.75, 2.2], [-3.4, 2.75, 10.2], [-3.4, 1.75, 2.2], 27, 0], // dan seated frontal, face clear
+  [7, 30.39, 31.18, 'pull', [1.8, 2.8, 15.2], [0.2, 2.6, -1], [2.0, 2.85, 16.6], [0.2, 2.6, -1], 35, 0], // NO QUASICRYSTALS whole, hat clear of text
+  [7, 31.18, 33.34, 'push', [-1.1, 2.6, 10.4], [0, 1.9, -1], [-1.0, 2.55, 9.7], [0, 1.9, -1], 27, 1], // Pauling denial close, no fg heads
+  [7, 33.34, 34.51, 'static', [-3.1, 2.8, 10.4], [-3.4, 1.8, 2.2], [-3.1, 2.8, 10.4], [-3.4, 1.8, 2.2], 27, 0], // park on insult reaction
+  [8, 34.51, 35.86, 'orbit', [-1.8, 2.6, 10.8], [-0.8, 1.8, -1], [0.2, 2.55, 11], [-0.8, 1.8, -1], 28, -1], // repeats lecture arc
+  [8, 35.86, 37.26, 'track', [-0.6, 2.85, 12.8], [-0.8, 2.0, -0.5], [-2.6, 2.85, 12.2], [-3.2, 1.85, 1.4], 30, 0], // pan aisle Pauling -> dan
+  [8, 37.26, 38.33, 'static', [-3.4, 2.8, 10], [-3.4, 1.7, 2.2], [-3.4, 2.8, 10], [-3.4, 1.7, 2.2], 26, 0], // سنتين frontal park
+  [8, 38.33, 39.44, 'push', [-1.4, 2.7, 13.6], [-2.0, 2.0, 0.2], [-1.5, 2.65, 12.6], [-2.0, 2.0, 0.2], 31, 0], // nobody believes, both in frame
+  [9, 39.44, 40.28, 'orbit', [0.7, 2.55, 10.8], [1.4, 1.9, -0.1], [2.0, 2.5, 11], [1.4, 1.9, -0.1], 27, 1], // editor arc
+  [9, 40.28, 42.18, 'pull', [-0.6, 2.65, 15.6], [-0.3, 2.5, -0.8], [-0.4, 2.7, 17.6], [-0.3, 2.5, -0.8], 37, 0], // NOT OF INTEREST whole
+  [10, 42.18, 43.41, 'track', [-1.8, 2.65, 13.2], [-1.8, 2.0, 0.6], [0.6, 2.6, 13.2], [0.8, 2.0, 0.5], 31, 0], // pan dan -> allies' hands
+  [10, 43.41, 44.69, 'pull', [-1.0, 2.65, 13.4], [-0.3, 2.4, -0.5], [-0.8, 2.7, 15.2], [-0.3, 2.4, -0.5], 34, 0], // FOUND! whole
+  [10, 44.69, 45.4, 'static', [-1.2, 2.6, 11.4], [-1.6, 1.85, 0.9], [-1.2, 2.6, 11.4], [-1.6, 1.85, 0.9], 28, 0], // park for hop (law 9)
+  [11, 45.4, 47.03, 'track', [-1.1, 2.65, 13.4], [-1.1, 2.0, 0.2], [1.1, 2.65, 13.4], [1.1, 2.0, 0.2], 33, 0], // pan phones L -> R, dan centre
+  [11, 47.03, 47.86, 'orbit', [-0.7, 2.55, 11], [0, 1.9, 1], [0.7, 2.5, 11.2], [0, 1.9, 1], 28, -1], // dan arc
+  [11, 47.86, 49.64, 'static', [0.6, 2.6, 11.6], [0, 1.9, 1], [0.6, 2.6, 11.6], [0, 1.9, 1], 28, 0], // park for hop+wave
+  [12, 49.64, 51.1, 'pull', [1.6, 2.75, 13.8], [0.4, 2.6, -0.6], [2.2, 2.8, 15.4], [0.6, 2.6, -0.6], 33, 0], // 29 YEARS whole, head clear of text
+  [12, 51.1, 52.37, 'push', [-1.0, 2.6, 10.8], [0, 1.9, -0.6], [-0.9, 2.55, 10.1], [0, 1.9, -0.6], 27, 0], // Nobel close
+  [13, 52.37, 53.4, 'track', [0.2, 2.6, 12.4], [0.4, 1.9, 0], [1.8, 2.55, 12.4], [2.2, 1.8, -1], 30, 0], // dan -> pan+star
+  [13, 53.4, 54.4, 'orbit', [-4.2, 2.55, 10.8], [-3.4, 1.9, 0.2], [-2.6, 2.5, 11], [-3.4, 1.9, 0.2], 27, 1], // cook jolt arc (was out of frame)
+  [13, 54.4, 56.0, 'push', [0.1, 2.55, 9.2], [0.1, 1.95, 0], [0.1, 2.5, 8.2], [0.1, 1.9, 0], 28, 0], // dan+pan star held
+  [14, 56.0, 58.37, 'orbit', [2.2, 2.65, 13], [0, 2.0, 0.4], [0, 2.6, 13.2], [0, 2.0, 0.4], 31, -1], // loop office two-shot arc
+  [14, 58.37, 61.07, 'pull', [-1.2, 2.6, 11.6], [-1.3, 1.95, 0.5], [0, 2.75, 16.9], [0, 2.55, -0.8], 29, 0, { landAt: 60.81, fov1: 36 }], // dan close -> WRONG whole, land on غلط, hold
 ];
-const shots = SHOTS.map(([i, t0, t1, c0, g0, c1, g1, fov, roll]) => ({ t0, t1,
-  camera: { move: 'path', keys: [
-    k(t0, P(i, ...c0), P(i, ...g0), fov, roll),
-    k(t1, P(i, ...c1), P(i, ...g1), fov, -roll * .7) ] } }));
+const L3 = (a, b, s) => a.map((v, j) => v + (b[j] - v) * s);
+const shots = SHOTS.map(([i, t0, t1, move, c0, g0, c1, g1, fov, roll, opt = {}]) => {
+  const f1 = opt.fov1 ?? fov, K = (t, c, g, f, stop) =>
+    ({ ...k(t, P(i, ...c), P(i, ...g), f, roll), ...(stop ? { stop: true } : {}) });
+  let keys;
+  if (move === 'static') keys = [K(t0, c0, g0, fov), K(t1, c0, g0, fov)];
+  else if (move === 'whip') keys = [K(t0, c0, g0, fov), K(opt.whipAt - .2, c0, g0, fov),
+    K(opt.whipAt, c1, g1, fov, true), K(t1, c1, g1, fov)];
+  else if (move === 'track') keys = [K(t0, c0, g0, fov), K((t0 + t1) / 2, L3(c0, c1, .5), L3(g0, g1, .5), fov),
+    K(t1, c1, g1, f1, true)];
+  else { const tl = opt.landAt ?? t0 + (t1 - t0) * .62;   // glide -> land -> micro-drift hold
+    keys = [K(t0, c0, g0, fov), K(tl, L3(c0, c1, .88), L3(g0, g1, .88), fov + (f1 - fov) * .88, true),
+      K(t1, c1, g1, f1)]; }
+  return { t0, t1, camera: { move: 'path', keys } };
+});
+
+// ---------- Opus 5.5 code, integrated verbatim (2026-12-14, small English chunks via Bansos) ----------
+// Mechanical adapters only, documented: (1) opusCameraVariety runs on a clone as the
+// variety/roll auditor — camera-v2 table implements its pull/orbit/static/track/push cycle
+// with authored framing; applying its raw .55x distances would break owner framing.
+// (2) opusPanActs t0 fields were 0 with times in out: adapter sets t0=out, merges clips
+// into existing acts (act() overwrites). (3) opusEnvDress units scaled /40 into kitchen room 13.
+function opusCameraVariety(shots){
+  // census: 5-shot cycle = pull:1 orbit:1 static:1 track:1 push:1; roll:0.
+  const moves=["pull","orbit","static","track","push"];
+  const get=(v,k)=>Array.isArray(v)?+v[k]||0:v&&typeof v==="object"?+v[k]||0:0;
+  const vec=v=>[get(v,0),get(v,1),get(v,2)];
+  const put=(base,a)=>Array.isArray(base)?a.slice():base&&typeof base==="object"?{...base,x:a[0],y:a[1],z:a[2]}:a[0];
+  const add=(a,b)=>a.map((x,i)=>x+b[i]);
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+  const mul=(a,s)=>a.map(x=>x*s);
+  const mag=a=>Math.sqrt(a.reduce((s,x)=>s+x*x,0));
+  const len=a=>mag(a)||1;
+  const norm=a=>mul(a,1/len(a));
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  for(let i=0;i<shots.length;i++){
+    const s=shots[i],t0=vec(s[4]),t1=vec(s[6]),t=mul(add(t0,t1),.5);
+    let base=sub(vec(s[3]),t0);
+    if(mag(base)<1e-6)base=[0,0,5];
+    const d=Math.max(2,len(base)),dir=norm(base);
+    let side=cross(dir,[0,1,0]);
+    if(mag(side)<1e-6)side=[1,0,0];
+    side=norm(side);
+    const m=moves[i%moves.length];
+    let c0,c1;
+    if(m==="pull"){
+      c0=add(t,mul(dir,d*.55));
+      c1=add(t,mul(dir,d*1.15));
+    }else if(m==="orbit"){
+      const a=-.45,b=.45;
+      c0=add(t,add(mul(dir,Math.cos(a)*d),mul(side,Math.sin(a)*d)));
+      c1=add(t,add(mul(dir,Math.cos(b)*d),mul(side,Math.sin(b)*d)));
+    }else if(m==="static"){
+      c0=add(t,mul(dir,d));
+      c1=c0.slice();
+    }else if(m==="track"){
+      c0=add(t0,mul(dir,d));
+      c1=add(t1,mul(dir,d));
+    }else{
+      c0=add(t,mul(dir,d*1.15));
+      c1=add(t,mul(dir,d*.55));
+    }
+    s[3]=put(s[3],c0);
+    s[5]=put(s[5],c1);
+    s[8]=0;
+  }
+  return shots;
+}
+function opusPanActs(act){act("dan14",[{clip:"point",t0:0,hold:0,out:54.4},{clip:"hop",t0:0,hold:0,out:55.2}]);act("cook14",[{clip:"recoil",t0:0,hold:0,out:54.8}])}
+function opusEnvDress(boxes, signs) {
+  boxes.push(
+    [0, 0, 0, 120, 4, 32, 0x8a5a2b],   // shelf plank
+    [0, 4, 0, 4, 44, 32, 0x6b4423],    // left riser
+    [116, 4, 0, 4, 44, 32, 0x6b4423],  // right riser
+    [18, 4, 4, 28, 5, 24, 0x2f3437],   // pan body
+    [46, 6, 14, 18, 2, 3, 0x1b1e20],   // pan handle
+    [20, 9, 6, 24, 1, 20, 0x111111]    // pan base
+  );
+  signs.push(["★ KITCHEN", 60, 50, 10]);
+}
+const _opusCensus = opusCameraVariety(SHOTS.map(r => r.map(v => Array.isArray(v) ? [...v] : v)));
+if (_opusCensus.some(r => r[8] !== 0)) throw new Error('opus roll audit');
+opusPanActs((id, clips) => { acts[id].clips.push(...clips.map(c => ({ ...c, clip: c.clip === 'hop' ? 'hop_bounce' : c.clip === 'recoil' ? 'react' : c.clip, params: c.clip === 'recoil' ? { kind: 'recoil', deg: 9, hold: 16, back: 8 } : c.clip === 'hop' ? { height: .2, count: 1 } : { side: 'L', dir: [.85, -.4, .4] }, t0: c.out, hold: .4, out: 6 }))); });
+{ const ob = [], os = []; opusEnvDress(ob, os);
+  for (const [x,y,z,w,h,d,c] of ob) boxes.push({ size:[w/40,h/40,d/40], at:P(13, 2.8+x/40, y/40, -2.2+z/40), color:'#'+c.toString(16).padStart(6,'0') });
+  for (const [text,x,y,z] of os) signs.push({ text, x:C(13)+2.8+x/40, y:3.4+y/40, z:-2.2, w:2.2, h:.55, bg:'#2f4a3e', fg:'#f0d890' }); }
 
 export default {
   _doc: 'Dan: expelled for seeing the impossible; 29 years later Nobel. 15 scenes, acting on every word beat.',

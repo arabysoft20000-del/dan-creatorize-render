@@ -54,6 +54,6 @@ const RIG = {
   nobel:   i => ({ sky: [.38, .30, .22], ground: [.22, .16, .12],
     lights: [stage(i, [1, .82, .5], 3.6), bounce(i, .7)] }),
   kitchen: i => ({ sky: [.46, .38, .28], ground: [.28, .22, .16],
-    lights: [win(i, -1, [1, .78, .52], 2.8), glow(i, 'stove', 2.6, 2.1, -1.6, [1, .6, .35], .85, .08), fill(i, [1, .9, .78], .5)] }),
+    lights: [win(i, -1, [1, .78, .52], 2.8), glow(i, 'stove', .45, 2.0, .95, [1, .6, .35], .85, .08), fill(i, [1, .9, .78], .5)] }),
 };
 export const rigPlaces = () => roomPlaces(RIG);
